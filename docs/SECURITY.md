@@ -30,6 +30,6 @@ The device protects proxy settings and saved sources using Windows DPAPI or an A
 
 ## Distribution
 
-This repository currently distributes source only. Build from a reviewed revision and keep signing keys outside the checkout.
+Download packages from the [official releases](https://github.com/PraveenWD/OpenPlayer-Public/releases) and compare their SHA-256 hashes with the published checksums. Build from a reviewed revision and keep signing keys outside the checkout.
 
 After you select a title, the app saves its source on this device for replay. Windows uses the current account’s Data Protection API. Android uses AES-GCM with a key held by Android Keystore. Display names, language labels and viewing history use the normal local catalogue. Optional artwork searches use the title or selected IMDb ID. Removing the last saved video from a source removes the replay record from the catalogue.

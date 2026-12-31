@@ -8,7 +8,15 @@ A video player for movies and shows on Windows, Android and Android TV.
 
 [Website and screenshots](https://open-player-wd.vercel.app/) · [Build from source](#build) · [Device support](docs/scope.md) · [Playback measurements](docs/validation.md)
 
-This repository starts with the 2.0.1 source and playback fixes. There are no prebuilt packages attached to this initial source snapshot. The Windows build targets x64. The two Android builds support phones and tablets or Android TV from Android 7.0 onward.
+| Platform | Download |
+| --- | --- |
+| Windows x64 | [Standalone EXE](https://github.com/PraveenWD/OpenPlayer-Public/releases/download/1.0.0/OpenPlayer-Windows-x64.exe) |
+| Android 7+ phones and tablets | [Mobile APK](https://github.com/PraveenWD/OpenPlayer-Public/releases/download/1.0.0/OpenPlayer-Android-Mobile.apk) |
+| Android TV 7+ | [TV APK](https://github.com/PraveenWD/OpenPlayer-Public/releases/download/1.0.0/OpenPlayer-Android-TV.apk) |
+
+[SHA-256 checksums](https://github.com/PraveenWD/OpenPlayer-Public/releases/download/1.0.0/SHA256SUMS.txt) · [Release notes](https://github.com/PraveenWD/OpenPlayer-Public/releases/tag/1.0.0)
+
+The first public release is tagged 1.0.0. The application retains its existing internal version 2.0.1 (Android version code 51).
 
 **Installing on Android.** Look for **Open Player** in the launcher. The app uses its own application ID (`org.openplayer.next`) and signing certificate. It installs alongside earlier releases. The earlier app keeps its library, settings and history. Grant access and add your media in the new app. You can keep both installed.
 
