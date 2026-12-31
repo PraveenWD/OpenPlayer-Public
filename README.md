@@ -16,7 +16,7 @@ A video player for movies and shows on Windows, Android and Android TV.
 
 [SHA-256 checksums](https://github.com/PraveenWD/OpenPlayer-Public/releases/download/1.0.0/SHA256SUMS.txt) · [Release notes](https://github.com/PraveenWD/OpenPlayer-Public/releases/tag/1.0.0)
 
-The first public release is tagged 1.0.0. The application retains its existing internal version 2.0.1 (Android version code 51).
+Release 1.0.0 supports Windows x64, Android phones and tablets, and Android TV.
 
 **Installing on Android.** Look for **Open Player** in the launcher. The app uses its own application ID (`org.openplayer.next`) and signing certificate. It installs alongside earlier releases. The earlier app keeps its library, settings and history. Grant access and add your media in the new app. You can keep both installed.
 
