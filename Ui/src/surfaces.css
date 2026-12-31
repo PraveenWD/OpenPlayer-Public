@@ -1,0 +1,307 @@
+/* Shared appearance. Use the platform font and keep all interaction bounds
+   independent of hover, selection, popover placement and overscan. */
+:root {
+  --control-fill:rgba(128,128,136,.17);
+  --control-hover:rgba(148,148,156,.27);
+  --control-line:rgba(255,255,255,.11);
+  --surface:#1c1c1e;
+  --secondary:#b9b9c0;
+  --ink-shadow:0 1px 8px #0006;
+}
+:root[data-theme=light] {
+  --surface:#f2f2f7;
+  --control-line:rgba(32,32,42,.11);
+  --secondary:#606068;
+}
+:root[data-theme=monochrome] {--surface:#232323;--secondary:#bfbfbf}
+
+/* Navigation */
+.app .navbar .mobile-title,.app .collection-title h1,
+.app .mobile-section h1,.app .stream-page h1,.app .panel-header h2,.app .rail-header h2 {
+  font-variant-numeric:tabular-nums;letter-spacing:-.028em
+}
+.app .navbar .tool svg,.detail-head .tool svg,.detail-nav .tool svg{stroke-width:1.9}
+.app .navbar .tool:not(.home-mark):hover,.app .navbar .tool:not(.home-mark):focus-visible{
+  background:var(--control-hover)
+}
+.app .navbar .mobile-title,.app .mobile-section h1,.app .stream-page h1{font-weight:740}
+.app .home-filters button{background:var(--control-fill);border-color:var(--control-line);font-weight:580}
+.app .bottom-bar{box-shadow:inset 0 1px 0 var(--control-line)}
+.app .bottom-bar .mobile-dest{font-weight:570;letter-spacing:-.016em}
+.app .bottom-bar .mobile-dest.active{font-weight:680}
+.app .hero .cta,.app .hero .hero-actions button,.detail .detail-actions .cta {
+  letter-spacing:-.024em;font-weight:670
+}
+.app .hero,.app .poster-face,.detail .episode-frame {box-shadow:inset 0 0 0 1px #ffffff12}
+.app .poster-copy small,.stream-page small,.app .setting-section small{font-variant-numeric:tabular-nums}
+
+/* The input, icon and pending ring share the same baseline on every tab. */
+.app .collection-title .query {
+  background:var(--control-fill);padding-left:2.8rem;line-height:1.3;
+  box-shadow:inset 0 0 0 1px var(--control-line)
+}
+.collection-title .search-symbol,.app .collection-title .query-pending{
+  position:absolute;left:calc(var(--edge) + .95rem);top:50%;margin-top:-.65rem;
+  display:flex;align-items:center;justify-content:center;width:1.3rem;height:1.3rem;
+  color:var(--secondary);pointer-events:none
+}
+.collection-title .search-symbol svg{width:100%;height:100%}
+.app .collection-title .query:focus,.app .stream-page #stream-link:focus{
+  box-shadow:inset 0 0 0 2px var(--accent-text)
+}
+:root:not([data-corners=Square]) .collection-title .query,
+:root:not([data-corners=Square]) .stream-page #stream-link{border-radius:1.55rem}
+
+/* Keep the Cinema player and its menus independent of browse surfaces. */
+.app .dimmer>.panel,.app .prompt {
+  border-color:var(--control-line);box-shadow:0 14px 50px #0006,inset 0 1px 0 #ffffff0d
+}
+.app .panel .panel-header h2{font-weight:710;line-height:1.12}
+.app .panel .panel-header .tool svg{stroke-width:2}
+.app .panel .panel-header .tool:not(:disabled):hover{background:var(--control-fill)}
+.app .panel .panel-header .tool[aria-label^="Close"]{
+  background:radial-gradient(circle closest-side,var(--control-fill) 70%,transparent 73%)
+}
+.app .panel .panel-header .tool[aria-label^="Close"] svg{width:45%;height:45%;stroke-width:2.45}
+.app .panel:is([aria-label="Share"],[data-movie-share-child])[data-movie-share-origin] .panel-header .tool:is([aria-label="Close Share"],[aria-label="Close Watch Party"]){
+  background:transparent;border-color:transparent;box-shadow:none
+}
+@media(hover:hover){
+  .app .panel:is([aria-label="Share"],[data-movie-share-child])[data-movie-share-origin] .panel-header .tool:is([aria-label="Close Share"],[aria-label="Close Watch Party"]):hover{
+    background:var(--control-fill)
+  }
+}
+.app .panel:is([aria-label="Share"],[data-movie-share-child])[data-movie-share-origin] .panel-header .tool:is([aria-label="Close Share"],[aria-label="Close Watch Party"]):focus-visible{
+  outline:2px solid var(--text);outline-offset:2px
+}
+.app .settings-list .setting-row,.app .settings-list .choice{font-weight:550;letter-spacing:-.014em}
+.app .panel .setting-search{box-shadow:inset 0 0 0 1px var(--control-line)}
+.app .panel .setting-search:focus-within{box-shadow:inset 0 0 0 2px var(--accent-text)}
+.app .panel .server-entry:not(:hover):not(:focus){
+  background:var(--surface);box-shadow:inset 0 0 0 1px var(--control-line)
+}
+.app .panel .server-entry:not(:disabled)>svg:first-child{color:var(--accent-text)}
+.app .panel .server-entry>svg:last-child{color:var(--secondary);stroke-width:2.3}
+.app .panel .server-entry strong{font-weight:630;letter-spacing:-.021em}
+.app .panel .server-entry small{color:var(--secondary);letter-spacing:-.009em}
+.app .panel .server-entry .share-preview{box-shadow:0 0 0 1px var(--control-line)}
+.detail .language-card{background:#1c1c1ee8;border-color:#ffffff2b}
+.detail .language-card strong{font-weight:600}
+.detail .title-reactions button,.detail .title-share{background:#ffffff1a;border-color:#ffffff29}
+.detail .reaction-button[aria-pressed=true]{background:#fff;color:#111}
+.detail .recommend-toggle{font-weight:580}
+.detail.film:not(.no-art) .title-extra,.detail .detail-copy h1{text-shadow:var(--ink-shadow)}
+[data-theme=light] .detail.film:not(.no-art) .title-extra,
+[data-theme=light] .detail.film:not(.no-art) .recommend-toggle{
+  --text:#fff;--text-dim:#ccc;--off-white:#fff;color:#fff
+}
+
+@supports (backdrop-filter:blur(12px)){
+  body:not([data-low=true]):not([data-light=true]) .app .detail .language-card{
+    backdrop-filter:blur(14px) saturate(135%)
+  }
+}
+@media(prefers-reduced-motion:no-preference){
+  body:not([data-low=true]) .app .collection-title .query,
+  body:not([data-low=true]) .app .panel .server-entry{
+    transition:background-color var(--enter) var(--ease),box-shadow var(--enter) var(--ease),transform var(--enter) var(--ease)
+  }
+}
+@media(forced-colors:active){
+  .panel .server-entry,.app .query,.app .top-tabs button:focus-visible{
+    outline:1px solid ButtonText;outline-offset:-1px
+  }
+}
+
+/* Title actions share a single landscape preview on touch, mouse and D-pad. */
+.panel .title-pop{display:flex;flex-direction:column;min-width:0;gap:.55rem}
+.title-pop .title-picture{position:relative;overflow:hidden;border-radius:.86rem;width:100%;height:clamp(76px,22vh,14rem);background:#151515}
+.title-picture .art{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;transition:filter .23s var(--ease)}
+.title-picture.listening .art{filter:blur(8px);transform:scale(1.1)}
+.title-picture.listening>svg{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:white;z-index:3;filter:drop-shadow(0 1px 6px #000)}
+.title-pop>strong{font-size:1.45rem;font-weight:800;letter-spacing:-.04em;line-height:1.17;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.title-pop>small{margin-top:-.35rem;color:var(--text-dim)}
+.title-options{display:flex;align-items:stretch;margin-top:.18rem}
+.title-options>button,.title-options>[data-share-layout-action]{display:flex;align-items:center;justify-content:center;min-width:0;gap:.42rem;flex:1 1 0;padding:.55rem .2rem;min-height:44px;border-radius:1.08rem;background:#202020;color:white;border:1px solid #ffffff30;font-size:.92rem;font-weight:650;line-height:1.13}
+.title-options>button+button,.title-options>[data-share-layout-action]+[data-share-layout-action]{margin-left:.55rem}
+.title-options>button svg,.title-options>[data-share-layout-action] svg{flex:none}
+.title-options>button:disabled{opacity:.5}
+.title-cast .title-options>button:first-child,.title-options>button:enabled:hover,.title-options>button:enabled:focus{background:#fff;color:#090909}
+.title-cast .title-options:focus-within>button:first-child:not(:focus){background:#202020;color:white}
+
+@media(max-width:480px),(max-height:510px){
+  .title-pop .title-picture{height:clamp(66px,16vh,124px)}
+  .title-pop>strong{font-size:1.2rem}
+  .title-options>button{font-size:clamp(12px,3.35vw,14px);gap:.26rem}
+  .title-options>button svg{width:15px}
+}
+
+.navbar .top-tabs[data-stream=true][data-tracking]::before,
+.navbar .top-tabs[data-stream=true]:not([data-tracking]) .stream-destination[aria-current=page]{background:#ef873e}
+.navbar .top-tabs[data-stream=true] .stream-destination[aria-current=page]{color:#090909}
+
+.dimmer>.panel[data-anchored=right]{width:clamp(312px,27.5vw,560px)}
+.dimmer>.panel .panel-header[data-mode=true]{justify-content:flex-start;gap:.45rem}
+.dimmer>.panel .panel-header[data-mode=true]>h2{text-align:left;flex:1}
+.title-pop .title-picture{height:auto;aspect-ratio:2.08;max-height:23vh;flex-shrink:0}
+.title-cast .title-picture{aspect-ratio:2.3;max-height:27vh}
+.title-cast .title-options>button{font-weight:700}
+.title-pop .title-options>button{border-radius:1.1rem}
+.title-pop .title-options>button:disabled{opacity:.55}
+@supports not (aspect-ratio:2){
+  .title-pop .title-picture{height:21vh}
+}
+@media(max-height:500px),(orientation:portrait){
+  .title-pop .title-picture{max-height:16vh}
+}
+@media(min-width:900px) and (min-height:560px){
+  .title-pop>strong{font-size:1.65rem}
+  .title-cast>strong{font-size:1.85rem}
+  .title-cast .title-options{margin-top:1rem}
+  .title-cast .title-options>button{min-height:3.2rem;font-size:1.06rem}
+}
+
+/* The movie Share opener is a compact card beside its toolbar button. The
+   destination dialogs have their own layouts, even when they use that anchor. */
+.app .dimmer>.panel:is([aria-label="Share"],[data-movie-share-child])[data-movie-share-origin][data-anchored="right"]{
+  /* Keep the reference width fraction while reserving space for 44px controls.
+     Insets grow between the compact and full reference viewports. */
+  --share-room:clamp(0px,min(calc(100vw - 1280px),calc((100vh - 720px) * 1.121324)),305px);
+  --share-header:calc(35px + var(--share-room) * .019672);
+  --share-gap:calc(3px + var(--share-room) * .019672);
+  --share-action-height:calc(44px + var(--share-room) * .02623);
+  width:min(var(--menu-width),clamp(248px,27.13vw,max(430px,22rem)));
+  margin-left:1px;border:1px solid #636367;
+  border-radius:20px;box-shadow:0 10px 22px #0005
+}
+.app .panel:is([aria-label="Share"],[data-movie-share-child])[data-movie-share-origin]>.panel-header{
+  position:relative;z-index:1;min-height:41px;height:41px;padding:0 9px 0 0;justify-content:flex-end
+}
+.app .panel:is([aria-label="Share"],[data-movie-share-child])[data-movie-share-origin]>.panel-header>h2{
+  position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%)
+}
+.app .panel:is([aria-label="Share"],[data-movie-share-child])[data-movie-share-origin]>.panel-header>.tool:is([aria-label="Close Share"],[aria-label="Close Watch Party"]){
+  width:44px;height:44px;min-width:44px;min-height:44px;transform:translateY(5px)
+}
+.app .panel:is([aria-label="Share"],[data-movie-share-child])[data-movie-share-origin]>.panel-header>.tool:is([aria-label="Close Share"],[aria-label="Close Watch Party"]) svg{
+  width:28px;height:28px;stroke-width:2.2
+}
+.app .panel:is([aria-label="Share"],[data-movie-share-child])[data-movie-share-origin]>.panel-content{
+  padding:0 clamp(12px,3.65vw,26px) clamp(12px,2.6vh,25px) clamp(12px,3vw,22px)
+}
+.app .panel:is([aria-label="Share"],[data-movie-share-child])[data-movie-share-origin] .title-share-preview{
+  gap:9px
+}
+.app .panel:is([aria-label="Share"],[data-movie-share-child])[data-movie-share-origin] .title-share-preview .title-picture{
+  aspect-ratio:2.08;max-height:27vh;border-radius:14px
+}
+.app .panel:is([aria-label="Share"],[data-movie-share-child])[data-movie-share-origin] .title-share-preview:not(.single-review) .share-progress{
+  display:none
+}
+.app .panel:is([aria-label="Share"],[data-movie-share-child])[data-movie-share-origin] .title-share-preview>.share-preview-title{
+  max-width:calc(96% - 3px);margin-inline-start:3px;
+  font-size:clamp(1.4rem,3.1vw,max(36px,1.65rem));font-weight:755;letter-spacing:0;line-height:1.17;
+  transform:translateY(-3px) scaleX(1.04);transform-origin:left center
+}
+.app .panel:is([aria-label="Share"],[data-movie-share-child])[data-movie-share-origin] .title-options{
+  --action-gap:12px;gap:0;margin:4px 0 0
+}
+.app .panel:is([aria-label="Share"],[data-movie-share-child])[data-movie-share-origin] .title-options>:is(button,[data-share-layout-action]){
+  margin:0;min-height:clamp(44px,5.25vh,52px);border-color:#525252;border-radius:23px
+}
+.app .panel:is([aria-label="Share"],[data-movie-share-child])[data-movie-share-origin] .title-options>:is(button,[data-share-layout-action]) svg{
+  width:clamp(18px,2vw,27px);height:clamp(18px,2vw,27px);stroke-width:1.8
+}
+.app .panel:is([aria-label="Share"],[data-movie-share-child])[data-movie-share-origin][data-anchored="right"]>.panel-header{
+  height:var(--share-header);min-height:var(--share-header);
+  padding-right:calc(7px + var(--share-room) * .006557)
+}
+.app .panel:is([aria-label="Share"],[data-movie-share-child])[data-movie-share-origin][data-anchored="right"]>.panel-header>.tool:is([aria-label="Close Share"],[aria-label="Close Watch Party"]) svg{
+  width:calc(22px + var(--share-room) * .019672);height:calc(22px + var(--share-room) * .019672)
+}
+.app .panel:is([aria-label="Share"],[data-movie-share-child])[data-movie-share-origin][data-anchored="right"]>.panel-content{
+  padding:0 calc(21px + var(--share-room) * .016393) calc(7px + var(--share-room) * .059016) calc(17px + var(--share-room) * .016393)
+}
+.app .panel:is([aria-label="Share"],[data-movie-share-child])[data-movie-share-origin][data-anchored="right"] .title-share-preview{
+  gap:var(--share-gap)
+}
+.app .panel:is([aria-label="Share"],[data-movie-share-child])[data-movie-share-origin][data-anchored="right"] .title-share-preview>.share-preview-title{
+  font-size:max(1.3rem,calc(22px + var(--share-room) * .045902))
+}
+.app .panel:is([aria-label="Share"],[data-movie-share-child])[data-movie-share-origin][data-anchored="right"] .title-options{
+  --action-gap:calc(10px + var(--share-room) * .006557);
+  margin:calc(var(--share-room) * .013115) 0 0
+}
+.app .panel:is([aria-label="Share"],[data-movie-share-child])[data-movie-share-origin][data-anchored="right"] .title-options>:is(button,[data-share-layout-action]){
+  min-height:var(--share-action-height);
+  font-size:max(15px,.92rem);gap:clamp(6px,.53vw,.42rem);
+  padding-block:calc(4px + var(--share-room) * .022)
+}
+.app .panel:is([aria-label="Share"],[data-movie-share-child])[data-movie-share-origin][data-anchored="right"] .title-options>:is(button,[data-share-layout-action]) svg{
+  width:calc(20px + var(--share-room) * .022951);height:calc(20px + var(--share-room) * .022951)
+}
+@media(orientation:landscape) and (min-width:900px) and (min-height:700px){
+  @supports(clip-path:polygon(0 47%,100% 0,100% 100%)){
+    .app .dimmer>.panel:is([aria-label="Share"],[data-movie-share-child])[data-movie-share-origin][data-anchored="right"]{
+      overflow:visible
+    }
+    .app .dimmer>.panel:is([aria-label="Share"],[data-movie-share-child])[data-movie-share-origin][data-anchored="right"]::before,
+    .app .dimmer>.panel:is([aria-label="Share"],[data-movie-share-child])[data-movie-share-origin][data-anchored="right"]::after{
+      content:"";position:absolute;top:calc(10px + var(--share-room) * .009836);left:-9px;width:9px;height:13px;
+      background:#636367;clip-path:polygon(0 47%,100% 0,100% 100%);pointer-events:none
+    }
+    .app .dimmer>.panel:is([aria-label="Share"],[data-movie-share-child])[data-movie-share-origin][data-anchored="right"]::after{
+      left:-7px;width:8px;background:var(--card)
+    }
+  }
+}
+@media(max-height:540px),(orientation:portrait){
+  .app .panel:is([aria-label="Share"],[data-movie-share-child])[data-movie-share-origin] .title-share-preview .title-picture{
+    max-height:22vh
+  }
+}
+
+/* The movie Watch Party child shares the opener's responsive frame. */
+.app .panel[data-movie-share-child][data-movie-share-origin]>.panel-header{
+  justify-content:space-between;padding-left:14px
+}
+.app .panel[data-movie-share-child][data-movie-share-origin]>.panel-header>h2{
+  position:static;width:auto;height:auto;margin:0;padding:0;clip-path:none;line-height:1.16
+}
+.movie-share-child-frame{position:relative;min-width:0}
+.movie-share-outline{visibility:hidden;pointer-events:none;user-select:none}
+.movie-share-outline [data-share-layout-action]{pointer-events:none}
+.movie-share-child{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column;min-width:0}
+.movie-party-scroll{flex:1 1 auto;min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain;padding:3px 3px 0}
+.movie-party-footer{flex:0 0 auto;padding:4px 3px 0}
+.movie-party-footer:empty{display:none}
+.movie-party-footer>button{width:100%;min-height:44px;margin:0}
+body[data-remote=true] .movie-party-footer>.cta:focus{transform:none;outline-offset:1px}
+.movie-party-scroll .room-host{margin-bottom:.4rem}
+.movie-party-scroll .group-options>div{display:flex}
+.movie-party-scroll .group-options>div>button{flex:1 1 0;min-width:0;min-height:44px;white-space:normal}
+
+@media(max-height:540px),(orientation:portrait){
+  .app .panel:is([aria-label="Share"],[data-movie-share-child])[data-movie-share-origin] .title-share-preview{gap:5px}
+  .app .panel:is([aria-label="Share"],[data-movie-share-child])[data-movie-share-origin] .title-share-preview .title-picture{max-height:16vh}
+}
+
+.app .panel[data-movie-share-origin] .title-share-preview .title-options>:is(button,[data-share-layout-action])+ :is(button,[data-share-layout-action]){
+  margin-left:var(--action-gap,10px)
+}
+
+@media(min-width:1100px) and (min-height:650px) and (orientation:landscape){
+  .app .dimmer>.panel[data-movie-share-origin][data-anchored="right"]:is([aria-label="Share"],[data-movie-share-child]){
+    width:min(27.4vw,460px,var(--menu-width));--share-gap:8px;--share-action-height:44px;
+  }
+  .app .dimmer>.panel[data-movie-share-origin][data-anchored="right"]:is([aria-label="Share"],[data-movie-share-child])>.panel-content{
+    padding:0 17px 17px
+  }
+}
+
+@media(max-height:440px) and (orientation:portrait){
+  .app.phone .dimmer .panel[aria-label="Share"]:not([data-movie-share-origin]) .share-menu{gap:3px}
+  .app.phone .dimmer .panel[aria-label="Share"]:not([data-movie-share-origin])>.panel-content{padding-block:0 1px;padding-top:0;padding-bottom:1px}
+}
+
+.app .panel[data-movie-share-origin] .title-share-preview .title-options.share-confirm-actions>button+button{margin-left:12px!important}

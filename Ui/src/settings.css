@@ -1,0 +1,111 @@
+.setting-symbol{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex:none;
+  width:1.88rem;
+  height:1.88rem;
+  border-radius:.46rem;
+  color:#fff;
+  background:linear-gradient(170deg,#ffffff26,transparent 53%,#00000013),var(--symbol,#626675);
+  box-shadow:inset 0 1px 0 #ffffff26,inset 0 -1px 0 #0001;
+}
+.setting-symbol svg{display:block;width:1.27rem;height:1.27rem}
+:root[data-theme=monochrome] .setting-symbol{background:var(--track)}
+.setting-section h3{display:flex;align-items:center;gap:.56rem}
+/* Group the rows without resizing the panel or its touch targets. */
+.settings-list {
+  --list-fill:#252527;
+  --separator:#ffffff20;
+  --highlight:#ffffff0e;
+  --switch-off:#49494d;
+  --destructive:#ff6961;
+  border-radius:1rem;
+  background:var(--list-fill);
+  overflow:hidden;
+  margin:.34rem 0;
+}
+.settings-list:empty{display:none}
+[data-theme=oled] .settings-list{--list-fill:#1c1c1e;--switch-off:#3e3e42}
+[data-theme=light] .settings-list {
+  --list-fill:#f2f2f7;
+  --separator:#3c3c431e;
+  --highlight:#17171a0c;
+  --switch-off:#d3d3d8;
+  --destructive:#bf2922;
+}
+[data-theme=monochrome] .settings-list{--destructive:var(--text)}
+:root .panel .setting-search .query{border-radius:999px}
+:root[data-corners=Square] .settings-list{border-radius:2px}
+:root .settings-list .choice,:root .settings-list .setting-row {
+  margin:0;
+  border-radius:0;
+  background:transparent;
+  color:var(--text);
+  font-weight:500;
+}
+.settings-list .setting-item,.settings-list .choice{position:relative}
+.settings-list .setting-item+.setting-item::before,
+.settings-list .choice+.choice::before {
+  content:"";
+  position:absolute;
+  top:0;
+  left:.95rem;
+  right:0;
+  height:1px;
+  background:var(--separator);
+  pointer-events:none;
+}
+.settings-list .setting-item p {
+  font-size:.87rem;
+  line-height:1.4;
+  padding:0 .95rem .83rem;
+}
+.settings-list .setting-row>span:last-child:not(.toggle){font-weight:400}
+.settings-list .setting-row>span:last-child>svg{flex:none;opacity:.72}
+:root .settings-list .toggle:not(.on){background-color:var(--switch-off)}
+:root .settings-list .setting-row .toggle i {
+  background:white;
+  box-shadow:0 1px 3px #0004,0 0 0 1px #0001;
+}
+:root .settings-list .setting-row .toggle.on i{background:var(--switch-thumb,white)}
+:root .settings-list .choice[data-destructive]{color:var(--destructive)}
+.settings-actions .choice:not([aria-busy=true],[data-destructive])::after {
+  content:"";
+  width:.44rem;
+  height:.44rem;
+  margin-right:.2rem;
+  border:solid var(--text-dim);
+  border-width:1.5px 1.5px 0 0;
+  opacity:.72;
+  transform:rotate(45deg);
+  flex:none;
+}
+.settings-values .choice[aria-pressed=true] svg{color:var(--accent-text)}
+@media(hover:hover){
+  :root .settings-list :is(.setting-row,.choice):hover:not(:disabled){background:var(--highlight)}
+}
+:root .settings-list :is(.setting-row,.choice):active:not(:disabled) {
+  background:var(--highlight);
+  transform:none;
+}
+/* The group clips to rounded corners. Draw the complete focus ring inside it. */
+body[data-remote=true] .panel .settings-list :is(.choice,.setting-row):focus,
+.panel .settings-list :is(.choice,.setting-row):focus-visible {
+  border-radius:.85rem;
+  outline:none!important;
+  box-shadow:inset 0 0 0 2px var(--text)!important;
+}
+@media(prefers-reduced-motion:no-preference){
+  .settings-values{animation:content-in var(--step) var(--travel)}
+}
+@media(forced-colors:active){
+  body[data-remote=true] .panel[aria-label="Settings"] :is(.settings-group,.setting-row,.choice):focus,
+  .panel .settings-list :is(.choice,.setting-row):focus-visible {
+    outline:2px solid Highlight!important;
+    outline-offset:-3px;
+  }
+  .settings-list .setting-row .toggle{border:1px solid ButtonText}
+  :root .settings-list .setting-row .toggle i{background:ButtonText}
+  :root .settings-list .setting-row .toggle.on i{background:Highlight}
+}

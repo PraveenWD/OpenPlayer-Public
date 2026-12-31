@@ -1,0 +1,262 @@
+/* A short press, a softer return and one travel curve for the whole shell.
+   Leave video, subtitles and the seek target in their native coordinates. */
+:root {
+  --motion-scale:1;
+  --step:calc(260ms * var(--motion-scale));
+  --move:calc(340ms * var(--motion-scale));
+  --enter:calc(410ms * var(--motion-scale));
+  --page:calc(460ms * var(--motion-scale));
+  --ease:cubic-bezier(.23,.75,.25,1);
+  --return:cubic-bezier(.22,.78,.26,1.025);
+  --travel:cubic-bezier(.23,.72,.25,1);
+}
+@keyframes settings-fade{to{opacity:0;transform:translateY(-.35rem)}}
+:root[data-smooth=off] {
+  --ease:ease-out;
+  --return:ease-out;
+  --travel:ease-out;
+}
+@media (prefers-reduced-motion:no-preference) {
+  body:not([data-low=true]) :is(.cta,.tool,.setting-row,.choice,.language-choice,.skip,.center-play,.reaction-button,
+    .top-tabs button,.bottom-bar button,.filters button,.seasons button) {
+    transition:transform var(--enter) var(--return),background-color .16s,color var(--step),border-color .17s;
+  }
+  body:not([data-low=true]) :is(.cta,.tool,.choice,.setting-row,.language-choice,.reaction-button,.top-tabs button,.bottom-bar button,.filters button,.seasons button):active:not(:disabled) {
+    transform:scale(.965); transition-duration:85ms;
+  }
+  body:not([data-low=true]) :is(.tool,.bottom-bar button,.cta,.reaction-button) svg { transition:transform var(--enter) var(--return) }
+  body:not([data-low=true]) :is(.tool,.cta,.reaction-button):active svg { transform:scale(.91); transition-duration:85ms }
+  .top-tabs [aria-current=page],.bottom-bar [aria-current=page] svg,.seasons [aria-pressed=true] { animation:select-in var(--move) var(--return) }
+  .toggle { transition:background-color var(--step),box-shadow var(--step) }
+  .toggle i { transition:transform var(--move) var(--return),scale .16s var(--return),background-color var(--step) }
+  .setting-row:active .toggle i { scale:1.12 .95 }
+  .setting-symbol { transition:transform var(--move) var(--return) }
+  .settings-group:active .setting-symbol { transform:scale(.89) }
+  .setting-row>span:last-child:not(.toggle) svg { transition:transform var(--move) var(--return) }
+  .setting-row:is(:hover,:focus-visible)>span:last-child:not(.toggle) svg { transform:translateX(.1rem) }
+  :root:not([data-smooth=off]) .toggle i { transition-timing-function:cubic-bezier(.24,.87,.26,1.08),var(--return),ease-out }
+  .settings-options[aria-hidden=true]{animation:settings-fade var(--step) var(--travel) both}
+  .choice[aria-pressed=true] svg,.language-choice[aria-pressed=true] .tick svg { animation:tick-in var(--move) var(--return) }
+  .reaction-button[aria-pressed=true] svg { animation:reaction-in var(--move) var(--return) }
+  .query { transition:background-color var(--step),box-shadow var(--step) }
+  .query:focus { box-shadow:inset 0 0 0 1.5px #ffffff80; background-color:#383838 }
+  .hero-info,.detail-copy,.collection-title,.deck-meta { animation:content-in var(--page) var(--travel) }
+  .hero-actions,.detail-actions { animation:content-in var(--page) .04s var(--travel) backwards }
+  .episode-list { animation:rail-in var(--enter) var(--travel) }
+  .app .poster-face,.app .episode-frame,.app .deck-line button,.app .deck-below button {
+    transition:transform var(--enter) var(--return),box-shadow var(--step),background-color var(--step);
+  }
+  .app :is(.poster-face,.episode-frame,.deck-line button,.deck-below button)>.art {
+    transition:opacity .1s var(--ease);
+  }
+  .app .poster-face:active,.app .episode:active .episode-frame,.app .deck-line button:active {
+    transform:scale(.973); transition-duration:95ms;
+  }
+  .app .episode:active { transform:none }
+  .deck-page.slide-up,.deck-page.slide-down { animation-duration:var(--page); animation-timing-function:var(--travel) }
+  .deck-page.slide-up { animation-name:browse-up }
+  .deck-page.slide-down { animation-name:browse-down }
+  .detail,.panel,.language-popup { transition:transform var(--enter) var(--return) }
+  .detail { animation:content-in var(--enter) var(--travel) }
+  .panel { animation:panel-in var(--move) var(--travel); transform-origin:right center }
+  .language-popup { animation:popup-in var(--step) var(--return) }
+  .prompt { animation:content-in var(--move) var(--travel) }
+  .notice { animation:notice-in var(--move) var(--return) }
+  .player .transport { transition:opacity var(--move) ease,visibility var(--move) }
+  .player .transport header,.player .transport-end { transition:transform var(--enter) var(--travel) }
+  .player .transport-center { transition:opacity var(--step) }
+  /* Press the symbol, keeping the Cinema control and its hit area steady. */
+  body:not([data-low=true]) .player .cinema-bar button>svg {
+    transition:transform var(--move) var(--return)
+  }
+  body:not([data-low=true]) .player .cinema-bar button:active:not(:disabled)>svg {
+    transform:scale(.91);transition-duration:80ms
+  }
+  .player .transport-center button>svg { transition:transform var(--enter) var(--return) }
+  .player .transport-center button:active:not(:disabled)>svg {
+    transform:scale(.91); transition-duration:80ms;
+  }
+  .player .center-play:not(.flashing)>svg { animation:select-in var(--step) var(--return) }
+  .speed-badge,.scrub-frame { animation:peek-in var(--step) var(--return) }
+}
+@media (orientation:portrait) and (prefers-reduced-motion:no-preference) {
+  .panel,.language-popup,.detail {
+    transform-origin:center bottom; animation:sheet-in var(--enter) var(--travel);
+  }
+  .detail { animation-duration:var(--enter) }
+}
+@media (orientation:portrait) {
+  .detail { overscroll-behavior:none }
+  .detail-copy { touch-action:pan-y }
+  .panel-header,.language-tabs { touch-action:none }
+  .panel-header::before {
+    content:''; position:absolute; top:7px; left:50%; transform:translateX(-50%); width:2.35rem;
+    height:4px; background:#ffffff40; border-radius:4px; pointer-events:none;
+  }
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  body:not([data-low=true]) .navbar [aria-label=Settings]:hover svg { transform:rotate(24deg) }
+  body:not([data-low=true]) .cta:not(:active):hover { transform:translateY(-1px) scale(1.014) }
+  body:not([data-low=true]) .film .detail-actions .cta:not(:active):hover { transform:translateY(-1px) }
+  body:not([data-low=true]) .cta:not(:active):hover svg { transform:scale(1.06) }
+}
+[data-pulling=true] { transition:none!important; animation:none!important }
+body[data-low=true] *,body[data-low=true] *::before,body[data-low=true] *::after {
+  animation:none!important; transition:none!important; scroll-behavior:auto!important;
+}
+/* Keep the short press feedback on small devices. */
+body[data-light=true] :is(.lens,.panel,.hero-info,.top-tabs,.detail-head,.navbar) {
+  backdrop-filter:none!important; -webkit-backdrop-filter:none!important;
+}
+body[data-light=true] :is(.lens,.player .lens) { background-color:#222c }
+@media (prefers-reduced-motion:no-preference) {
+  body[data-light=true] :is(.hero>.art,.deck-focus>.art,.detail-actions,.hero-actions,.episode-list,.deck-meta) { animation:none!important }
+  body[data-light=true] :is(.deck-page,.deck-after) { animation:content-in var(--step) var(--ease) }
+  body[data-light=true] :is(.poster-face,.episode-frame) { transition-duration:calc(.16s * var(--motion-scale)) }
+  body[data-light=true][data-remote=true] .widescreen .episode:focus .episode-frame { transform:scale(1.013) }
+  body[data-light=true][data-remote=true] :is(.poster-face,.episode):focus .art { transform:none }
+  body[data-low=true] :is(.cta,.tool,.choice,.language-choice,.setting-row,.reaction-button,.skip,.center-play,.toggle i) {
+    transition:transform .12s var(--ease),background-color .12s!important;
+  }
+  body[data-low=true] .transport { transition:opacity .14s,visibility .14s!important }
+}
+/* The active pill and season underline follow the real button bounds.
+   Offscreen and unmounted lists have no running animation. */
+.top-tabs,.seasons { position:relative; isolation:isolate }
+.top-tabs[data-tracking]::before,.seasons[data-tracking]::before {
+  content:''; pointer-events:none; position:absolute; left:0; top:var(--selection-y);
+  width:100px; height:var(--selection-h); border-radius:100px;
+  transform-origin:left center; z-index:-1; background:var(--text);
+  transform:translateX(var(--selection-x)) scaleX(var(--selection-scale));
+}
+.top-tabs[data-tracking]::before {
+  top:50%; width:var(--tab-size);
+  transform:translate(var(--selection-x),-50%);
+}
+.seasons[data-tracking]::before { top:calc(var(--selection-y) + var(--selection-h) - 2px); height:2px }
+.episode-picker .seasons[data-tracking]::before { background:#fff }
+.app.browsing .top-tabs::before { background:var(--card-hover) }
+.top-tabs[data-tracking] button[aria-current=page] { background:transparent; animation:none }
+.seasons[data-tracking] button[aria-pressed=true] { border-bottom-color:transparent; animation:none }
+
+@media (prefers-reduced-motion:no-preference) {
+  :root:not([data-motion=Off],[data-motion=Reduced]) body:not([data-low=true]) :is(.top-tabs,.seasons)[data-tracking]::before {
+    transition:transform var(--enter) var(--travel),background-color var(--step);
+  }
+  /* Move just the selected pill. The other tabs and their hit areas stay still. */
+  :root:not([data-motion=Off],[data-motion=Reduced],[data-smooth=off]) body:not([data-low=true]) .top-tabs[data-tracking]::before {
+    transition:transform var(--move) cubic-bezier(.22,.78,.21,1),background-color var(--step);
+  }
+  body:not([data-low=true]) .episode-shade { animation:appear var(--step) ease-out }
+  body:not([data-low=true]) .episode-picker { animation:episode-sheet-in var(--enter) var(--travel) }
+  .episode-picker .episode-list { animation:none }
+  .episode-picker .episode-list[data-incoming="1"] { --entry:18px; animation:season-in var(--move) var(--travel) }
+  .episode-picker .episode-list[data-incoming="-1"] { --entry:-18px; animation:season-in var(--move) var(--travel) }
+  .episode-picker .episode-frame { transition:box-shadow var(--step),transform var(--move) var(--travel) }
+  .episode-frame>i,.episode-frame .art { transition:opacity .16s,background-color var(--step),transform var(--enter) var(--travel) }
+  .episode:active .episode-frame { transform:scale(.976); transition-duration:.09s }
+  .episode:focus-visible .episode-frame>i,.episode:hover .episode-frame>i { background:#000c; transform:scale(1.08) }
+  .episode-current { animation:content-in var(--step) .06s var(--travel) backwards }
+  body:not([data-low=true]) :is(.rail-arrow,.cinema-bar button,.transport-end footer button,.language-tabs button,.title-tool,.rail-header button) {
+    transition:background-color .17s,color var(--step),transform var(--step) var(--return),opacity .16s;
+  }
+  :is(.rail-arrow,.cinema-bar button,.transport-end footer button,.language-tabs button,.title-tool,.rail-header button):active:not(:disabled) {
+    transform:scale(.95); transition-duration:80ms
+  }
+  .rail-arrow svg,.rail-header button svg,.language-choice svg,.setting-row svg { transition:transform var(--step) var(--travel) }
+  .bottom-bar .active svg { animation:tab-settle var(--enter) var(--return) }
+  .filters button[aria-pressed=true] { animation:select-in var(--step) var(--return) }
+  .collection .query { animation:content-in var(--step) var(--travel) }
+  .poster[data-expanded] .poster-actions button { animation:action-rise var(--step) var(--travel) backwards }
+  .poster[data-expanded] .poster-actions button+button { animation-delay:35ms }
+  .poster-actions button svg { transition:transform var(--step) var(--return),color var(--step),background-color var(--step) }
+  .poster-actions button:active svg { transform:scale(.91);transition-duration:.08s }
+  .language-popup .language-list,.panel .panel-content { animation:content-in var(--step) var(--travel) }
+  .player .transport-end footer button svg { transition:transform var(--step) var(--travel) }
+  .player .transport-end footer button:active svg { transform:scale(.91) }
+  .player .seek-grip { transition:scale var(--step) var(--return) }
+  .player .precise-seek:active .seek-grip { scale:1.14 }
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  body:not([data-low=true],[data-light=true]) .episode:not(:active):hover .episode-frame .art { transform:scale(1.026) }
+  .rail-arrow.next:hover svg,.rail-header button:hover svg,.setting-row:hover svg:last-child { transform:translateX(2px) }
+  .rail-arrow.prev:hover svg { transform:translateX(-2px) }
+  .poster-actions button:hover:not(:active) svg { transform:scale(1.05) }
+  .player .transport-end footer button:not(:active):hover svg { transform:translateY(-1px) }
+}
+/* Keep the movie (or library) visible even in a small split-screen window.
+   The content area scrolls independently of the heading and close button. */
+.dimmer {
+  --menu-width:56vw;--menu-height:74vh;
+  background:#0004
+}
+.dimmer.confirm,.player .dimmer.bottom-picker{background:#0004}
+.dimmer>.panel[role],.player .dimmer>.panel[role],.dimmer.confirm>.prompt {
+  max-width:var(--menu-width);max-height:var(--menu-height)
+}
+.dimmer>.panel>.panel-content{min-height:0;overscroll-behavior:contain}
+.panel-header>h2,.language-tabs>h3{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.panel-header>.tool{flex:none}
+.menu-pages:not([hidden]){display:flex;flex:none;align-items:center;margin-left:auto}
+.menu-pages[hidden]{display:none}
+.dimmer .menu-pages button{
+  min-height:0;min-width:0;width:2.5rem;height:2.5rem;border:0;padding:0;
+  border-radius:50%;color:inherit;justify-content:center
+}
+.menu-pages button[aria-disabled=true]{opacity:.32}
+.menu-pages button:hover{background:var(--card-hover)}
+.player .dimmer .panel[aria-label="Audio quality"],.player .dimmer .panel[aria-label="Watch Party"],
+.player .dimmer.bottom-picker .panel[aria-label="Cast"]{width:clamp(232px,46vw,20rem)}
+@media(orientation:portrait){
+  .player .dimmer .panel[aria-label="Audio quality"],.player .dimmer .panel[aria-label="Watch Party"],
+  .player .dimmer.bottom-picker .panel[aria-label="Cast"]{width:86vw}
+}
+@media(orientation:portrait){
+  .dimmer{--menu-width:92vw;--menu-height:50vh;justify-content:center}
+  .dimmer>.panel[role],.dimmer.confirm>.prompt {margin:0 0 .75rem;border-radius:1.3rem}
+}
+.dimmer>.panel[data-anchored],.player .dimmer>.panel[data-anchored] {
+  position:absolute;inset:auto;left:var(--menu-left);top:var(--menu-top);
+  margin:0;border-radius:1.3rem
+}
+.dimmer>.panel[data-anchored="settings"] {
+  width:clamp(320px,37.5vw,640px);height:var(--menu-height)
+}
+@media(orientation:landscape) and (max-height:420px) {
+  .player .dimmer>.panel[role] .panel-header,.dimmer>.panel[role] .panel-header {
+    min-height:36px;padding:0 .5rem 0 1rem
+  }
+  .player .dimmer>.panel[role] .panel-header .tool,.dimmer>.panel[role] .panel-header .tool{
+    width:36px;height:36px
+  }
+  .dimmer>.panel[role] .panel-header h2{font-size:1.17rem}
+  .dimmer .menu-pages button{width:32px;height:34px}
+  .player .dimmer .panel[aria-label="Watch Party"] .panel-content{padding:.15rem .75rem .65rem}
+  .player .room-host .group-options{gap:.4rem;margin:.1rem 0 .55rem}
+  .player .room-host .group-options button{padding:.3rem .1rem;min-height:36px}
+  .player .room-host .group-options p{margin:0;padding:0;font-size:12px;line-height:1.3}
+  .player .room-host .cta{min-height:38px;padding:.4rem .3rem;margin:0}
+  .dimmer.confirm>.prompt{padding:.8rem 1rem}
+}
+@media(orientation:landscape) and (max-height:360px){
+  .dimmer>.panel[role] .panel-header h2{font-size:15px}
+  .player .dimmer>.panel[role] .panel-content{padding:.1rem .7rem .55rem}
+  .player .panel[aria-label="Playback speed"] .rate-presets{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .player .panel[aria-label="Moments"] .share-moment p{font-size:12px;padding:.1rem;line-height:1.28}
+}
+@keyframes episode-sheet-in { from { opacity:.2; transform:var(--menu-start,translateY(28px)) } }
+@keyframes season-in { from { opacity:.58; transform:translateX(var(--entry)) } }
+@keyframes tab-settle { 0% { transform:scale(.92) } 55% { transform:translateY(-2px) } }
+@keyframes action-rise { from { opacity:0; transform:translateY(5px) } }
+@keyframes content-in { from { opacity:0; transform:translateY(12px) } }
+@keyframes rail-in { from { opacity:0; transform:translateY(9px) } }
+@keyframes select-in { from { transform:scale(.9); opacity:.64 } }
+@keyframes tick-in { from { transform:rotate(-12deg) scale(.5); opacity:.25 } }
+@keyframes reaction-in { 0% { transform:scale(.55) rotate(-10deg); opacity:.35 } 62% { transform:scale(1.12) rotate(3deg) } 100% { transform:scale(1) rotate(0) } }
+@keyframes browse-up { from { opacity:.55; transform:translateY(13vh) scale(.985) } }
+@keyframes browse-down { from { opacity:.55; transform:translateY(-13vh) scale(.985) } }
+@keyframes panel-in { from { opacity:.2; transform:var(--menu-start,translateX(14px)) } }
+@keyframes popup-in { from { opacity:0; transform:scale(.97) } }
+@keyframes sheet-in { from { opacity:.2; transform:var(--menu-start,translateY(12vh)) } }
+@keyframes notice-in { from { opacity:0; transform:translate(-50%,-10px) scale(.96) } }
+@keyframes peek-in { from { opacity:.5; transform:translate(-50%,4px) scale(.96) } }

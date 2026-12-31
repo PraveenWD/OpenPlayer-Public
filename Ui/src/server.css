@@ -1,0 +1,439 @@
+.server { display:grid; grid-template-columns:minmax(0,1fr); gap:.55rem }
+.server-folder,.server-bar,.server-bar span,.server-entry,.server-file,.server-secondary {
+  display:flex; align-items:center; gap:.75rem
+}
+.server .cta,.server-secondary { min-height:3.25rem; width:100%; border-radius:.55rem }
+.server-secondary,.server-entry { background:var(--card-hover) }
+.server h3 { padding:.46rem .45rem .2rem }
+.server p { padding:0 .45rem .45rem; font-size:.98rem }
+.server [role=alert] { color:var(--text) }
+.server-entry,.server-file { min-width:0; text-align:left; justify-content:flex-start; padding:.85rem .65rem; width:100%; border-radius:.64rem }
+.server-entry { padding:1.15rem 1rem; gap:1rem }
+.server-file>span:nth-child(2),.server-entry span,.server-folder strong { flex:1; min-width:0; overflow-wrap:anywhere }
+.server strong,.server small { display:block; font-weight:610; line-height:1.3 }
+.server small { margin-top:.24rem; color:var(--text-dim); font-weight:440; font-size:.88rem }
+.server-bar { justify-content:space-between; margin:.02rem .36rem; font-size:.93rem; color:var(--text-dim); flex-wrap:wrap }
+.server-bar span { gap:.44rem }
+.server-bar button,.server-folder button { min-height:42px; min-width:42px; color:var(--text) }
+.server-bar button { background:var(--card-hover); padding:.5rem .8rem; font-weight:600 }
+.server-folder { padding-left:.6rem; color:var(--text) }
+.server-folder svg { flex:none }
+.single-review .server-folder {
+  color:var(--text-strong,inherit);background:var(--card-hover);padding:.82rem;
+  border-radius:1.1rem;gap:0
+}
+.single-review .server-folder>span:last-child {min-width:0;text-align:left;margin-left:.85rem}
+.single-review .server-folder strong,.single-review .server-folder small {display:block}
+.single-review .server-folder strong {
+  overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;
+}
+.single-review .server-folder small {margin-top:.3rem;color:var(--text-dim)}
+.single-review .share-preview {
+  flex:0 0 33%;height:clamp(3.5rem,11vh,5rem);position:relative;overflow:hidden;
+  border-radius:.62rem;background:var(--bg)
+}
+.share-preview .audio-cover {position:absolute;inset:0;display:grid;place-items:center}
+.share-preview .audio-cover svg {width:38%;height:auto}
+.single-review .server-folder .review-frame {
+  position:absolute;inset:0;height:100%;margin:0;background:transparent
+}
+/* A library still is already decoded in the title sheet. Keep it in front
+   of the single-file fallback, which can be the film's black opening frame. */
+.share-preview>.art.loaded:not([hidden])~.review-frame {display:none}
+.share-preview .poster-fallback img {width:42%;height:60%;object-fit:contain}
+.single-review .server-actions button {min-width:0;min-height:44px;padding:.55rem .75rem}
+.single-review .server-actions .cta {flex:1.5}
+@media(max-width:380px){
+  .single-review .server-actions button {font-size:.92rem;padding-inline:.36rem}
+}
+.server-kind { display:grid; place-items:center; width:2.82rem; height:2.82rem; background:var(--card-hover); border-radius:.52rem; flex:none }
+.server-results .server-file+.server-file { border-top:1px solid #8883 }
+.server button:is(.server-file,.server-folder button):hover { background:#8882 }
+.server-search { position:relative; display:flex; align-items:center; margin:.32rem 0 }
+.server-search svg { position:absolute; left:.84rem; color:var(--text-dim) }
+.server-search .query { padding-left:2.5rem; font-size:1rem; min-height:44px }
+.server-groups { display:flex; align-items:center; gap:.48rem; overflow:auto; padding:.4rem .22rem; scroll-padding:.4rem }
+.server-groups button { padding:.4rem .92rem; border-radius:2rem; background:var(--card-hover); font-size:.9rem; line-height:1.38;
+  max-width:90%; min-height:38px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; display:block }
+.server-groups button[aria-pressed=true] { color:var(--black); background:var(--off-white) }
+.server .host-pin { background:var(--card-hover); margin:0 }
+.server .host-pin p { padding:.22rem .12rem .84rem }
+.share-menu{
+  --share-icon:clamp(26px,2.1rem,54px);
+  --share-art-height:clamp(34px,2.7rem,70px)
+}
+.panel[aria-label="Share"] .share-menu{grid-auto-rows:1fr}
+/* Reserve the same space for each label even on TV browsers without grid. */
+.panel[aria-label="Share"] .share-menu .server-entry>span:nth-child(2){
+  display:flex;flex-direction:column;justify-content:center;min-height:var(--share-art-height)
+}
+/* A phone Share menu grows upwards from the tapped icon. */
+.phone .dimmer>.panel[data-anchored="above"]{
+  width:clamp(232px,79vw,360px);padding-bottom:0
+}
+.phone .dimmer .panel[data-anchored="above"] .panel-header{min-height:48px;padding:0 6px 0 16px}
+.phone .dimmer .panel[data-anchored="above"] .panel-content{padding:0 9px 9px}
+.phone .dimmer .panel[data-anchored="above"] .share-menu{gap:6px}
+.phone .dimmer .panel[data-anchored="above"] .server-entry{
+  padding:7px 9px;min-height:46px;gap:9px;border-radius:1rem
+}
+@media(orientation:portrait) and (max-height:570px){
+  .phone .dimmer .panel[data-anchored="above"] .panel-header{min-height:40px}
+  .phone .dimmer .panel[data-anchored="above"] .panel-header .tool{height:40px}
+  .phone .dimmer .panel[data-anchored="above"] .panel-content{padding:0 7px 6px}
+  .phone .dimmer .panel[data-anchored="above"] .share-menu{gap:4px}
+  .phone .dimmer .panel[data-anchored="above"] .server-entry{padding:5px 7px;min-height:44px;gap:6px}
+}
+/* The title menu, its file review and Watch Party share the same frame. */
+.dimmer>.panel[data-anchored="right"]{width:clamp(312px,34vw,640px)}
+.panel[data-anchored="right"] .panel-header{min-height:4rem;padding:.3rem .75rem .3rem 1.25rem}
+@media(orientation:landscape) and (min-height:541px){
+  .panel[data-anchored="right"] .panel-header{min-height:3.65rem;padding-block:.18rem}
+  .panel[data-anchored="right"] .panel-content{padding:.1rem .92rem .88rem}
+  .panel[data-anchored="right"] .share-menu .server-entry{padding:.62rem .84rem;gap:.85rem;border-radius:1.1rem}
+}
+@media(orientation:landscape) and (min-height:421px) and (max-height:540px){
+  .panel[data-anchored="right"] .panel-header{min-height:3.7rem;padding-block:0}
+  .dimmer .panel[data-anchored="right"] .share-menu .server-entry{padding-block:.4rem}
+}
+.share-menu .server-entry{border-radius:1.35rem}
+.share-menu .server-entry>svg:last-child{flex:none}
+/* An external focus outline gets cropped when the first row touches the scrollport. */
+body[data-remote=true] .panel .server-entry:focus,
+body[data-remote=true] .panel .server-secondary:focus,
+body[data-remote=true] .panel .choice:focus,
+body[data-remote=true] .panel .code-pad button:focus{
+  outline:none;box-shadow:inset 0 0 0 2px currentColor
+}
+.share-menu .server-entry:disabled{opacity:.55}
+.share-context small{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.server-entry .share-context-art{
+  position:relative;display:block;flex:none;width:var(--share-icon);height:var(--share-art-height);
+  overflow:hidden;border-radius:.5rem;background:var(--bg)
+}
+.share-context-art .poster-fallback.missing-cover{background:#ff7900}
+.share-context-art .poster-fallback svg,.share-context-art .poster-fallback img,
+.share-context-art .audio-cover svg{width:62%;height:auto}
+.share-context-art .audio-cover{position:absolute;inset:0;display:grid;place-items:center}
+.dimmer .share-menu .server-entry:not(.share-context)>svg:first-child{width:var(--share-icon);flex:none}
+@media (max-height:540px),(orientation:portrait) and (max-height:760px){
+  .share-menu{--share-icon:26px;--share-art-height:34px}
+}
+@media(orientation:landscape) and (max-height:480px){
+  .panel[aria-label="Local Server"] { max-height:95vh; width:min(94vw,460px) }
+  .panel[aria-label="Local Server"] .panel-header { min-height:3.55rem; padding-block:.25rem }
+  .server-entry { padding-block:.8rem }
+}
+@media(orientation:portrait) {
+  .panel[aria-label="Local Server"] { max-height:calc(95vh - var(--safe-t)) }
+  .server button { min-height:44px }
+  .server .pair-form input { min-width:0 }
+}
+
+.server-actions,.server-confirm>div { display:flex; align-items:stretch; gap:.6rem }
+/* Older TV WebViews ignore flex gap. Reserve space for the focused button. */
+.single-review .server-actions {gap:0}
+.single-review .server-actions button+button {margin-left:10px}
+.server-actions button,.server-confirm button { flex:1 1 auto; width:auto; min-width:0; padding:.6rem .75rem; line-height:1.25 }
+.server-actions .cta.light,.server-confirm .cta.light { white-space:normal; font-size:.98rem }
+.server .server-manage { background:var(--card-hover); font-size:.88rem; padding:.55rem .9rem; font-weight:600 }
+.server h3 { margin-top:.22rem; font-size:1.14rem }
+.server-folder { padding-block:.16rem }
+.server-confirm { background:var(--card-hover); border-radius:.62rem; padding:.82rem; margin:.45rem .03rem; scroll-margin:1rem }
+.server-confirm p { color:var(--text); padding:0 0 .8rem }
+.server-confirm .server-secondary { background:var(--card) }
+.server .server-stop { width:100%; min-height:46px; padding:.4rem; margin-top:.42rem; border:1px solid #8886; border-radius:.55rem; font-weight:650 }
+.server-file[aria-current=true] { background:var(--card-hover) }
+.server-identity { font-size:.87rem; margin-top:-.15rem }
+.server button:disabled { opacity:.48 }
+@media(orientation:portrait) and (max-height:940px),(orientation:landscape) and (max-height:600px){
+  .dimmer .panel[aria-label="Local Server"] .panel-header {min-height:48px;padding:3px 6px 1px 15px}
+  .dimmer .panel[aria-label="Local Server"] .panel-content {padding:1px 10px 8px}
+  .dimmer .local-start .share-description {display:none}
+  .dimmer .single-review {gap:7px}
+  .dimmer .single-review p {padding:0 .22rem;line-height:1.25;font-size:.88rem}
+  .dimmer .single-review .server-folder {padding:8px}
+  .dimmer .single-review .server-folder>span:last-child {margin-left:10px}
+}
+@media(max-width:380px),(orientation:landscape) and (max-height:395px),(orientation:portrait) and (max-height:600px){
+  .dimmer .panel[aria-label="Local Server"] .panel-header h2 {font-size:18px}
+  .dimmer .single-review {gap:5px}
+  .dimmer .single-review p {font-size:12px}
+  .dimmer .single-review .server-folder strong {font-size:14px}
+  .dimmer .single-review .server-folder small {font-size:12px;margin-top:2px}
+  .dimmer .single-review .share-preview {height:46px}
+  .dimmer .single-review .server-actions button {font-size:14px;padding:.35rem .45rem;min-height:44px}
+  .dimmer .local-start .server-entry {padding:5px 8px;min-height:44px}
+  .dimmer .local-start .server-entry small {font-size:12px}
+}
+@media(max-width:365px){ .server-actions button,.server-confirm button { padding-inline:.45rem; gap:.3rem; font-size:.92rem } }
+
+/* Only a pending selection needs space for a horizontal film strip. */
+.panel[aria-label="Local Server"].reviewing { width:min(94vw,48rem) }
+.review-shelf { position:relative; min-width:0; --review-width:clamp(164px,29vw,15.5rem) }
+.review-track {
+  display:flex; position:relative; gap:.8rem; overflow-x:auto; padding:.4rem .25rem;
+  scrollbar-width:none; scroll-snap-type:x mandatory; scroll-padding-inline:.25rem;
+  touch-action:pan-x; overscroll-behavior-x:contain; user-select:none;
+}
+.review-track::-webkit-scrollbar {display:none}
+.review-track article {
+  position:relative; display:flex; align-items:flex-start; flex:0 0 var(--review-width);
+  min-width:0; scroll-snap-align:start; transition:opacity .16s,transform .24s var(--travel);
+}
+.review-track article:only-child {flex-basis:min(100%,23rem)}
+.review-track[data-dragging] {scroll-snap-type:none}
+.review-track[data-dragging] article {transition:none}
+.review-select { flex-direction:column; width:100%; text-align:left; align-items:stretch; justify-content:flex-start; gap:.35rem; touch-action:pan-x }
+.review-select strong,.review-select small { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; margin:0; text-align:left }
+.review-select strong {font-size:1rem}
+.review-select small {font-size:.84rem}
+.review-frame {
+  display:grid; place-items:center; width:100%; aspect-ratio:16/9; position:relative;
+  background:linear-gradient(135deg,#43474d,#212225); color:#fffc;
+  overflow:hidden; border-radius:.62rem; margin-bottom:.25rem; pointer-events:none;
+}
+.review-frame img { position:absolute; inset:0; object-fit:cover; width:100%; height:100%; opacity:0 }
+.review-frame img[data-loaded] {opacity:1}
+.review-shelf :is(.review-remove,.review-prev,.review-next) {
+  position:absolute; z-index:1; border-radius:50%; background:#080808d9; color:white;
+  width:2.35rem; height:2.35rem; min-width:36px; min-height:36px;
+}
+.review-shelf .review-remove { top:.38rem; right:.38rem; border:1px solid #fff5 }
+.review-shelf :is(.review-prev,.review-next) { top:calc(var(--review-width)*.28125 + .4rem); translate:0 -50% }
+.review-prev {left:-.72rem}
+.review-next {right:-.72rem}
+.review-shelf :is(.review-remove,.review-prev,.review-next):hover {background:#111}
+body[data-remote=true] .review-track button:focus { outline-offset:1px }
+@media(orientation:portrait){
+  .panel[aria-label="Local Server"].reviewing{ width:100% }
+  .review-shelf{--review-width:min(57vw,15rem)}
+}
+@media(pointer:coarse){
+  .review-shelf .review-remove { width:44px;height:44px; top:.18rem;right:.18rem }
+  body:not([data-remote=true]) :is(.review-prev,.review-next) {display:none}
+}
+@media(prefers-reduced-motion:no-preference) {
+  body:not([data-low=true]) .review-frame img {transition:opacity .19s}
+  body:not([data-low=true]) .review-track article {animation:content-in .23s var(--travel)}
+}
+
+@media(min-width:850px) and (min-height:550px){
+  .dimmer .panel[aria-label="Share"]:has(.home-share-menu),
+  body[data-device=windows] .dimmer .panel[aria-label="Cast"][data-cast-screen=menu]{width:min(33.1vw,var(--menu-width))}
+  .dimmer .panel[aria-label="Share"]:has(.home-share-menu){min-height:min(41.6vh,var(--menu-height))}
+  .panel[aria-label="Share"] .home-share-menu{gap:10px;grid-auto-rows:1fr}
+  .panel[aria-label="Share"] .home-share-menu .server-entry{min-height:clamp(66px,11.4vh,92px);align-items:center;padding-inline:1.05rem}
+}
+
+/* Match the Cast artwork on the single-movie review, without widening short sheets. */
+@media(min-width:700px) and (min-height:600px){
+  .single-review .server-folder{display:flex;flex-direction:column;align-items:stretch;background:transparent;padding:0;gap:.6rem}
+  .single-review .server-folder .share-preview{
+    display:block;flex:none;width:100%;height:auto;aspect-ratio:2.3;max-height:27vh;min-height:86px;
+    border-radius:.86rem;background:#151515
+  }
+  .single-review .share-preview>.art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .single-review .server-folder>span:last-child{margin-left:0}
+  .single-review .server-folder strong{font-size:1.45rem;font-weight:800;line-height:1.17}
+  @supports not (aspect-ratio:2.3){.single-review .server-folder .share-preview{height:21vh}}
+}
+
+.share-search-row{display:flex;align-items:stretch;min-width:0}
+.share-search-row .server-search{flex:1 1 auto;min-width:0;margin:0}
+.share-search-row .server-search input{width:100%;min-width:0;box-sizing:border-box}
+.app .panel .share-library .cast-library-label small{color:#fff}
+.server .share-search-row>.server-secondary{width:auto;max-width:48%;flex:0 0 auto;margin-left:.55rem;min-height:44px;padding:0 .7rem;border-radius:.85rem;white-space:nowrap}
+@media(min-width:700px) and (min-height:600px){
+  .app:not(.phone) .dimmer>.panel[data-local-share-screen]{
+    position:absolute;inset:auto;left:auto;top:79px;right:16px;margin:0;
+    width:min(514px,var(--menu-width));max-height:calc(100vh - 95px);
+  }
+  .dimmer>.panel[data-local-share-screen] .panel-content{
+    padding-left:clamp(.62rem,1.3vw,1.18rem);padding-right:clamp(.62rem,1.3vw,1.18rem)
+  }
+  .dimmer>.panel[data-local-share-screen] .share-search-row{margin:.48rem 0 .72rem}
+  .dimmer>.panel[data-local-share-screen="review"]>.panel-content{padding-bottom:.78rem}
+}
+@media(max-width:390px){
+  .share-search-row>.server-secondary{font-size:12px;padding-inline:.39rem}
+  .share-search-row>.server-secondary svg{width:15px}
+}
+
+/* Same landscape artwork footprint as the Cast title sheet. */
+.panel .title-share-preview .title-picture.share-preview{
+  position:relative;isolation:isolate;flex:none;width:100%;height:auto;
+  aspect-ratio:2.3;max-height:27vh;border-radius:.86rem;overflow:hidden
+}
+/* The Share a movie library confirmation uses the same 2.34:1 artwork
+   frame as the approved preview, including the full-width aligned footer. */
+.panel[data-local-share-screen="review"] .single-review>.title-picture.share-preview{aspect-ratio:2.34}
+.panel .title-share-preview>.share-preview-title,
+.panel .direct-movie-review-scroll>.share-preview-title{font-weight:800;line-height:1.17}
+.panel .single-review>.share-preview-title,
+.panel .direct-movie-review-scroll>.share-preview-title{
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;
+  min-width:0;white-space:normal;overflow-wrap:anywhere
+}
+/* A movie sent directly from Details is anchored beside the rail. At a
+   compact desktop height, scroll the preview, not the confirmation row. */
+.panel[aria-label="Local Server"]>.panel-content:has(>.single-review[data-direct-movie-review]){
+  display:flex;overflow:hidden
+}
+.single-review[data-direct-movie-review]{flex:1;min-width:0;min-height:0}
+.direct-movie-review-scroll{
+  display:flex;flex-direction:column;gap:inherit;flex:1 1 auto;min-width:0;min-height:0;
+  overflow:auto;overscroll-behavior:contain;scrollbar-width:none
+}
+.direct-movie-review-scroll::-webkit-scrollbar{display:none}
+.direct-movie-review-scroll>*{flex-shrink:0}
+.direct-movie-review-scroll>.share-preview-title{
+  font-size:1.45rem;letter-spacing:-.04em;overflow:hidden;text-overflow:ellipsis
+}
+@media(max-width:480px),(max-height:510px){
+  .direct-movie-review-scroll>.share-preview-title{font-size:1.2rem}
+}
+@media(min-width:900px) and (min-height:560px){
+  .direct-movie-review-scroll>.share-preview-title{font-size:1.65rem}
+}
+.single-review[data-direct-movie-review]>.share-confirm-actions{flex:0 0 auto}
+.title-share-preview .review-frame{position:absolute;inset:0;height:100%;border-radius:inherit;margin:0;background:transparent}
+.title-share-preview .share-preview>.art.loaded:not([hidden])~.review-frame{display:none}
+.share-progress{display:flex;align-items:center;gap:.55rem;position:absolute;bottom:.48rem;left:.6rem;right:.6rem;
+  padding:.22rem .44rem;border-radius:.6rem;background:#050505a6;color:#fff;font-variant-numeric:tabular-nums}
+.share-progress>span{height:3px;flex:1;background:#fff6;border-radius:3px;overflow:hidden}
+.share-progress i{display:block;height:100%;background:#fff;border-radius:3px}
+.share-progress b,.share-episode-badge{font-size:.74rem;line-height:1.25}
+.share-episode-badge{position:absolute;bottom:.52rem;right:.6rem;padding:.24rem .45rem;
+  border-radius:.4rem;background:#050505c9;color:white;font-variant-numeric:tabular-nums}
+.share-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.title-share-preview .title-options.share-confirm-actions>button{flex:1 1 0;min-width:0;width:auto;border-radius:999px;min-height:44px}
+:root[data-corners=Square] .title-share-preview .title-options.share-confirm-actions>button{border-radius:2px}
+.title-share-preview .share-confirm-actions>button+button{margin-left:12px}
+.title-share-preview .share-confirm-actions>.cta.light{background:#fff;color:#090909}
+/* Keep the TV footer buttons aligned while the focus outline moves. */
+body.tv[data-remote=true] .panel .title-share-preview .share-confirm-actions>.cta:focus{transform:none}
+.share-episodes,.share-episode-list{display:grid;gap:.35rem;min-width:0}
+.share-episode-count{display:flex;align-items:center;justify-content:space-between;gap:.45rem}
+.share-episode-count .server-secondary{width:auto;min-height:40px;padding:.35rem .65rem;border-radius:.8rem}
+.share-episode-list{max-height:min(23vh,12rem);overflow:auto;padding:.12rem;scroll-padding:.12rem}
+.share-episode-list .server-entry small{margin:0 0 0 auto;white-space:nowrap;font-variant-numeric:tabular-nums}
+.share-episode-list .server-entry{padding:.5rem .65rem;border-radius:.7rem;min-height:42px}
+.share-episode-list .server-entry .share-episode-tick{display:grid;place-items:center;flex:0 0 1.4rem;
+  width:1.4rem;height:1.4rem;border-radius:.35rem;border:1px solid currentColor}
+.share-episode-list .server-entry[aria-pressed=true] .share-episode-tick{background:var(--text);color:var(--bg)}
+@supports not (aspect-ratio:2){
+  .panel .title-share-preview .title-picture.share-preview{height:21vh}
+}
+@media(max-height:500px),(orientation:portrait){
+  .panel .title-share-preview .title-picture.share-preview{max-height:16vh}
+}
+
+/* Keep the confirm row visible in the episode selector. The initial
+   and final review cards retain the full-size Cast artwork. */
+.panel .series-review[data-selecting=true] .title-picture.share-preview{max-height:min(12vh,6.4rem)}
+.series-review[data-selecting=true] .share-episode-list{max-height:min(12vh,6.5rem)}
+
+.server .choice.server-room-choice{position:relative;min-height:44px;border-radius:.9rem;padding-inline-end:2.35rem}
+.server-select-dot{position:absolute;inset-inline-end:1rem;top:50%;transform:translateY(-50%);display:block;width:9px;height:9px;border-radius:50%;background:currentColor}
+
+.server-room-mode{display:inline-flex;align-items:center;gap:7px;margin-inline-start:auto;flex:none}.server-room-mode svg{flex:none}
+.server .server-room-choice .nearby-service-badge{
+  margin-inline-start:auto;white-space:nowrap;font-size:.83rem;font-weight:700;
+  border:1px solid currentColor;border-radius:999px;padding:.18rem .48rem;
+  opacity:1;color:#f1f1f1;background:#222
+}
+.server .server-room-choice[aria-pressed="true"] .nearby-service-badge{color:#171717;background:#f5f5f5}
+/* Library and episode review keep the same landscape poster width. The panel,
+   not a nested scrollbox, reveals longer seasons on a small viewport. */
+.series-review[data-from-share-library] .share-episode-list{
+  display:flex;flex-wrap:wrap;justify-content:space-between;max-height:none;overflow:visible
+}
+.series-review[data-from-share-library] .share-episode-list .server-entry{
+  box-sizing:border-box;flex:0 0 calc(50% - 4px);border:1px solid var(--control-line);
+  min-width:0;gap:0;margin-bottom:7px;padding:.5rem .55rem
+}
+.series-review[data-from-share-library] .share-episode-list .server-entry[aria-pressed=true]{border-color:var(--text)}
+.series-review[data-from-share-library] .share-episode-tick{margin-right:.42rem}
+.series-review[data-from-share-library] .share-episode-list strong{white-space:nowrap;font-size:.9rem;margin-right:.3rem}
+.series-review[data-from-share-library] .share-episode-list small{font-size:.78rem}
+@media(min-width:700px) and (min-height:600px){
+  .panel .series-review[data-from-share-library] .title-picture.share-preview{aspect-ratio:2.34;max-height:none;border-radius:1.14rem}
+}
+@media(max-width:380px){
+  .series-review[data-from-share-library] .share-episode-list .server-entry{padding:.38rem .3rem}
+  .series-review[data-from-share-library] .share-episode-list strong{font-size:.78rem}
+  .series-review[data-from-share-library] .share-episode-tick{width:1rem;flex-basis:1rem;height:1rem;margin-right:.25rem}
+}
+
+
+/* Only the Local Share episode chooser has a fixed footer. The final review,
+   folder picker and other panels keep their own original scrolling. */
+.dimmer>.panel[data-local-episode-pick]>.panel-content{
+  display:flex;flex-direction:column;min-height:0;flex:1 1 auto;
+  overflow:hidden;overflow:clip;padding-bottom:.7rem
+}
+.panel[data-local-episode-pick] .series-review[data-selecting=true]{
+  min-height:0;flex:1 1 auto;display:flex;flex-direction:column;gap:.46rem
+}
+.panel[data-local-episode-pick] .series-review[data-selecting=true]>.title-picture.share-preview{
+  flex:0 0 auto;min-height:0;max-height:28vh
+}
+.panel[data-local-episode-pick] .series-review[data-selecting=true]>.share-preview-title,
+.panel[data-local-episode-pick] .series-review[data-selecting=true]>.share-confirm-actions{flex:0 0 auto}
+.panel[data-local-episode-pick] .series-review[data-selecting=true]>.share-episodes{
+  display:flex;flex-direction:column;flex:0 1 auto;min-height:0
+}
+.panel[data-local-episode-pick] .share-episodes>.seasons,
+.panel[data-local-episode-pick] .share-episodes>.share-episode-count,
+.panel[data-local-episode-pick] .share-episodes>p{flex:0 0 auto}
+.panel[data-local-episode-pick] .series-review[data-selecting=true] .share-episode-list{
+  display:flex;flex-flow:row wrap;align-content:flex-start;justify-content:space-between;
+  flex:0 1 auto;min-height:0;max-height:none;overflow:auto;overscroll-behavior:contain;gap:0
+}
+.panel[data-local-episode-pick] .share-episode-list>.server-entry{
+  box-sizing:border-box;flex:0 0 calc(50% - 4px);min-width:0;gap:0;
+  margin:0 0 7px;padding:.45rem .55rem
+}
+.panel[data-local-episode-pick] .share-episode-list>.server-entry .share-episode-tick{margin-right:.36rem}
+.panel[data-local-episode-pick] .share-episode-list>.server-entry strong{white-space:nowrap;font-size:.9rem;margin-right:.28rem}
+.panel[data-local-episode-pick] .share-episode-list>.server-entry small{font-size:.78rem}
+.panel[data-local-episode-pick] .share-confirm-actions{margin-top:auto;padding-top:.18rem}
+@media(min-width:700px) and (orientation:landscape){
+  .app:not(.phone) .dimmer>.panel[data-local-episode-pick]{
+    position:absolute;inset:auto;left:auto;top:clamp(50px,10.5vh,79px);right:16px;margin:0;
+    width:min(514px,var(--menu-width));max-height:calc(89.5vh - 12px)
+  }
+}
+@media(max-height:700px),(orientation:portrait){
+  .panel[data-local-episode-pick] .series-review[data-selecting=true]>.title-picture.share-preview{max-height:21vh}
+}
+@media(max-height:760px),(orientation:portrait){
+  .panel[data-local-episode-pick] .share-episodes>.seasons{padding-top:.16rem;padding-bottom:.28rem;margin:0}
+}
+@media(min-width:700px) and (min-height:700px) and (max-height:760px) and (orientation:landscape){
+  .panel[data-local-episode-pick] .series-review[data-selecting=true]>.title-picture.share-preview{max-height:28.5vh}
+  .panel[data-local-episode-pick] .share-episode-list>.server-entry{margin-bottom:5px}
+  .panel[data-local-episode-pick] .share-episode-list>.server-entry:last-child,
+  .panel[data-local-episode-pick] .share-episode-list>.server-entry:nth-last-child(2):nth-child(odd){margin-bottom:0}
+}
+@media(max-height:600px){
+  .dimmer>.panel[data-local-episode-pick]>.panel-header{min-height:3rem;padding-top:.12rem;padding-bottom:.12rem}
+  .panel[data-local-episode-pick] .series-review[data-selecting=true]>.title-picture.share-preview{max-height:18vh}
+  .panel[data-local-episode-pick] .series-review[data-selecting=true]{gap:.3rem}
+  .panel[data-local-episode-pick] .share-episode-list>.server-entry{margin-bottom:4px;padding:.25rem .35rem;min-height:39px}
+  .panel[data-local-episode-pick] .share-episode-count .server-secondary{min-height:34px}
+}
+
+@media(max-height:500px) and (orientation:landscape){
+  .app:not(.phone) .panel[data-local-episode-pick] .series-review[data-selecting=true]>.title-picture.share-preview{max-height:16vh}
+
+  .app:not(.phone) .panel[data-local-episode-pick] .series-review[data-selecting=true]{gap:.16rem}
+  .app:not(.phone) .panel[data-local-episode-pick] .share-episode-list>.server-entry{margin-bottom:2px}
+  .app:not(.phone) .panel[data-local-episode-pick] .share-episode-list>.server-entry:last-child,
+  .app:not(.phone) .panel[data-local-episode-pick] .share-episode-list>.server-entry:nth-last-child(2):nth-child(odd){margin-bottom:0}
+  @supports not (display:grid){
+    .app:not(.phone) .panel[data-local-episode-pick] .series-review[data-selecting=true]>*{margin-bottom:.15rem}
+    .app:not(.phone) .panel[data-local-episode-pick] .series-review[data-selecting=true]>.share-confirm-actions{margin-bottom:0}
+  }
+}

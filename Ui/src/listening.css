@@ -1,0 +1,81 @@
+.player.is-audio .listening{
+  color:#fff;background:#000;overflow:hidden;gap:0;
+  background-image:radial-gradient(ellipse at 50% 37%,#24151c 0%,#0b080d 35%,#000 68%)
+}
+.player.is-audio .listening:not([data-visual="Orbit"]){
+  background-image:radial-gradient(ellipse 36% 51% at 43% 36%,#21143a99,transparent),radial-gradient(ellipse 25% 41% at 59% 44%,#3613259e,transparent)
+}
+.player.is-audio .listening[data-visual="Silk"]{background-image:radial-gradient(ellipse 39% 28% at 43% 38%,#081d40,transparent),radial-gradient(ellipse 29% 26% at 61% 41%,#3a1027,transparent)}
+.listening canvas{position:absolute;top:40%;left:50%;width:min(62vh,82vw,740px);transform:translate(-50%,-50%);transition:top .38s var(--ease),width .38s var(--ease)}
+.player.is-audio .listening[data-visual="Silk"] canvas{width:min(83vh,90vw,950px)}
+.listening-label{position:absolute;max-width:min(92%,920px);top:69%;left:50%;transform:translateX(-50%);display:grid;justify-items:center;gap:.44rem;text-align:center;transition:opacity .25s}
+.listening-label span{display:flex;align-items:center;gap:.42rem;color:#ffb47a;font-size:.83rem;font-weight:600;letter-spacing:.04em}
+.player.is-audio .listening-label h1{margin:0;max-width:100%;font-size:clamp(19px,min(3.5vw,4.7vh),53px);line-height:1.15;letter-spacing:-.035em}
+.listening-label p{margin:0;color:#c9c4ce;font-size:clamp(12px,1.1vw,18px);line-height:1.3;max-width:100%;overflow-wrap:anywhere}
+.player.is-audio.shown .listening-label{opacity:0}
+.player.is-audio.shown .listening canvas{top:35%;width:min(50vh,70vw,620px)}
+.player.is-audio.shown .listening[data-visual="Silk"] canvas{width:min(70vh,80vw,850px)}
+.player.is-audio.shown .transport-center{top:64%;gap:clamp(18px,5vw,80px)}
+.player.is-audio.shown .transport-center .center-play{width:clamp(51px,10vh,91px)}
+.player.is-audio.shown .transport-center .skip{width:clamp(42px,9vh,80px)}
+.player.is-audio .transport-center svg{max-height:70%}
+.player.is-audio .transport{background:linear-gradient(#0007,transparent 30%,transparent 55%,#0009)}
+.player.is-audio .transport .cinema-heading{min-width:0}
+.player.is-audio .quality-toggle{display:flex;align-items:center;gap:.55em}
+.audio-quality .visual-picker{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin:0 0 .7rem;padding:4px;border-radius:1rem;background:#ffffff0d}
+.audio-quality .visual-picker button{
+  display:flex;align-items:center;justify-content:center;gap:.35rem;
+  background:transparent;color:var(--text-dim);border-radius:.8rem;min-height:44px;padding:.35rem .12rem;
+  font-size:.86em;font-weight:550;transition:background .24s var(--ease),color .24s var(--ease)
+}
+.audio-quality .visual-picker i{width:1.65rem;height:1.65rem;border-radius:50%;background:conic-gradient(from 10deg,#599bff,#c778fa,#ff5d8b,#ffab49,#86e8ff,#599bff);box-shadow:inset .2rem -.24rem .5rem #0f09286b}
+.audio-quality .visual-picker [data-look="Silk"] i{background:linear-gradient(145deg,#2557eb 10%,#58f2fc 35%,#6638ea 50%,#fe40ba 68%,#ffad6d)}
+.audio-quality .visual-picker [data-look="Orbit"] i{background:conic-gradient(#ffa125,#ff5c28,#f7528f,#9f80f5,#ffa125)}
+.audio-quality .visual-picker [data-look="Still"] i{background:linear-gradient(145deg,#fff,#c9c9dd,#82869d)}
+.audio-quality .visual-picker button i{width:.96rem;height:.96rem;flex:none}
+.audio-quality .visual-picker button[aria-pressed=true]{background:var(--card-hover);color:var(--text)}
+.audio-quality .quality-list .choice{margin:0;min-height:44px;border-radius:.72rem;padding:.75rem .55rem;background:transparent;gap:.6rem}
+.audio-quality .quality-list .choice:hover,.audio-quality .quality-list .choice:focus-visible{background:var(--card-hover)}
+.audio-quality .quality-list .choice span+span{font-size:.92em;min-width:0;max-width:50%;color:var(--text-dim)}
+.audio-quality .quality-list .choice span{overflow-wrap:anywhere}
+.audio-quality .quality-list .quality-more{color:var(--text-dim);font-weight:500}
+.audio-quality .quality-more svg{transform:rotate(90deg);transition:transform var(--step) var(--travel)}
+.audio-quality .quality-more[aria-expanded=true] svg{transform:rotate(-90deg)}
+.audio-quality .quality-reading{font-size:.88em}
+@media(orientation:landscape) and (max-height:360px){
+  .player .bottom-picker .panel[aria-label="Audio quality"] .panel-content{padding:.15rem .72rem .48rem}
+  .audio-quality .visual-picker{padding:3px;gap:1px;margin-bottom:.26rem}
+  .audio-quality .visual-picker button{min-height:36px;gap:.2rem;font-size:12px}
+  .audio-quality .visual-picker button i{width:.77rem;height:.77rem}
+  .audio-quality .quality-list .choice{min-height:36px;padding:.42rem .4rem}
+}
+@media(orientation:landscape) and (max-width:680px){
+  .audio-quality .visual-picker button{flex-direction:column;gap:3px;padding:.23rem 0;min-height:38px}
+  .audio-quality .quality-list .choice{font-size:13px;gap:.3rem;padding:.4rem .3rem}
+}
+@media(orientation:landscape) and (max-height:340px) and (pointer:fine){
+  .audio-quality .quality-list .choice{min-height:31px;padding:.25rem .3rem}
+}
+@media (max-width:375px){
+  .audio-quality .visual-picker button{flex-direction:column}
+}
+.audio-quality .visual-picker button[aria-pressed=true] i{box-shadow:0 0 .8rem #bb71fa4a,inset .2rem -.24rem .5rem #0f09286b}
+.audio-quality .quality-reading,.audio-quality .choice{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.audio-quality .quality-reading{padding:.45rem .5rem}
+.audio-quality .quality-reading span{color:#bcbcc0;text-transform:capitalize}
+.audio-quality .quality-reading b{text-align:right;overflow-wrap:anywhere}
+.audio-quality .choice span+span{display:flex;align-items:center;text-align:right;gap:.28rem;color:#c9c9cc;font-size:.9em}
+.audio-quality .choice span+span svg{flex:none}
+.audio-quality p{margin:.7rem .5rem 1rem;font-size:.88em;color:#bcbcc0;line-height:1.45}
+@media(orientation:landscape) and (max-height:540px){
+  .player.is-audio.shown .listening canvas{top:32%;width:42vh}
+  .player.is-audio.shown .listening[data-visual="Silk"] canvas{width:60vh}
+  .player.is-audio.shown .transport-center{top:57%}
+  .player.is-audio .listening-label{top:67%;gap:.17rem}
+}
+@media(orientation:portrait){
+  .player.is-audio.shown .listening canvas{top:32%}
+  .player.is-audio.shown .transport-center{top:57%}
+  .player.is-audio .listening-label{top:63%}
+  .player.is-audio .transport .cinema-heading{display:none}
+}

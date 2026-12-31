@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Open Player</string>
+    <string name="season">Season %1$d%2$s</string>
+    <string name="preference_value">%1$s   ›</string>
+    <string name="next_episode">Next episode</string>
+    <string name="up_next">Up next   ·   E%1$d</string>
+    <string name="playback_error">Unable to play this file.\n%1$s\nCheck file access and your device’s codec support.</string>
+    <string name="find_title">Find movies &amp; series</string>
+    <string name="find_body">Scan this device for videos?</string>
+    <string name="find_action">Find videos</string>
+    <string name="not_now">Not now</string>
+    <string name="close_prompt">Close</string>
+    <string name="selected_option">✓&#160;&#160; %1$s</string>
+</resources>

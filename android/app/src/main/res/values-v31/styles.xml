@@ -1,0 +1,6 @@
+<resources>
+    <style name="OpenPlayer" parent="OpenPlayerBase">
+        <item name="android:windowSplashScreenBackground">#000000</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/icon</item>
+    </style>
+</resources>

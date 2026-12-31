@@ -1,0 +1,648 @@
+.cast-controls{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;color:var(--text)}
+.cast-menu h3,.cast-controls h3{font-size:.92em;color:var(--text-dim);margin:0}
+.cast-list .server-entry{padding:.85rem 1rem;border-radius:1.25rem}
+.cast-controls p{font-size:clamp(14px,1.06vw,18px);line-height:1.45;color:var(--text-dim);margin:2px 0 6px}
+.cast-controls .cta{width:100%;justify-content:center}
+.cast-controls .choice{justify-content:center}
+.cast-now{display:flex;align-items:center;gap:14px;min-width:0}
+.cast-now div{min-width:0}
+.cast-now strong,.cast-now small{display:block}
+.cast-now strong{overflow-wrap:anywhere;font-size:1.07em}
+.cast-now small{margin-top:4px;color:var(--text-dim);font-variant-numeric:tabular-nums}
+.cast-code{font-size:clamp(24px,3.1vw,38px);font-variant-numeric:tabular-nums;letter-spacing:.13em;font-weight:700;text-align:center;border-radius:1rem;background:var(--card-hover);padding:.43em}
+/* Feedback stays inside the Cast header, leaving the playing movie visible. */
+.cast-now>span{flex:none;display:flex;align-items:center;justify-content:center}
+.cast-flow{border-radius:50%;animation:cast-pulse 1.18s ease-out}
+@keyframes cast-pulse{
+  from{box-shadow:0 0 0 0 #ff914880;transform:scale(.85)}
+  35%{color:#ff9d51;transform:scale(1.1)}
+  to{box-shadow:0 0 0 13px #ff914800;transform:scale(1)}
+}
+@media(prefers-reduced-motion:reduce){.cast-flow{animation:none}}
+/* Each strip paints just the edge. The centre, captions and buttons stay
+   unobstructed while the colour sweeps around the display once. */
+.cast-glow {
+  position:fixed; inset:0; z-index:160; pointer-events:none; overflow:hidden;
+  --glow-time:calc(1320ms * var(--motion-scale));
+  --thickness:clamp(34px,8vmin,108px);
+  animation:cast-connected var(--glow-time) both;
+}
+.cast-glow i {
+  --flip:0deg;
+  position:absolute; left:-45%; top:0; width:190%; height:var(--thickness);
+  background:radial-gradient(ellipse 27% 98% at 25% 0%,#468dffdc,transparent 100%),
+             radial-gradient(ellipse 26% 88% at 52% 0%,#9765ffd9,transparent 100%),
+             radial-gradient(ellipse 26% 98% at 77% 0%,#ff76b9d6,transparent 100%);
+  animation:cast-horizon var(--glow-time) ease-in-out both;
+}
+.cast-glow i:nth-child(2){top:auto;bottom:0;--flip:180deg}
+.cast-glow i:nth-child(n+3){
+  top:-45%; left:0; width:var(--thickness); height:190%;
+  background:radial-gradient(ellipse 98% 28% at 0% 25%,#7d64ffed,transparent 100%),
+             radial-gradient(ellipse 86% 26% at 0% 52%,#419affd9,transparent 100%),
+             radial-gradient(ellipse 98% 28% at 0% 77%,#e277ffd6,transparent 100%);
+  animation-name:cast-vertical;
+}
+.cast-glow i:last-child { left:auto; right:0; --flip:180deg }
+@keyframes cast-connected {
+  0%,100%{opacity:0}
+  24%{opacity:1}
+  61%{opacity:.88}
+}
+@keyframes cast-horizon { from{transform:rotate(var(--flip)) translateX(-20%)} to{transform:rotate(var(--flip)) translateX(20%)} }
+@keyframes cast-vertical { from{transform:rotate(var(--flip)) translateY(20%)} to{transform:rotate(var(--flip)) translateY(-20%)} }
+@media(prefers-reduced-motion:reduce){.cast-glow{display:none}}
+.mirror-screen{border-top:1px solid #ffffff22;padding-top:.8rem;margin-top:.25rem}
+.cast-menu .server-entry>span{display:flex;flex-direction:column;justify-content:center;min-height:2.68em}
+.cast-menu .server-entry small{overflow-wrap:normal}
+.cast-menu .mirror-screen{min-width:0}
+@media(min-height:541px) and (orientation:landscape){
+  .cast-menu .server-entry{padding:.86rem .92rem;gap:.7rem}
+  .cast-menu .server-entry small{font-size:.84rem}
+}
+@media(max-height:540px),(orientation:portrait){
+  .cast-menu .server-entry>span{min-height:0}
+}
+.cast-controls .choice{gap:8px;justify-content:center;width:100%}
+.cast-pair{text-align:center}
+.cast-controls .cast-pair p{margin:.4rem 0 0;padding:0;font-size:.85rem}
+.cast-live-actions{display:flex;flex-wrap:wrap;margin:-.2rem}
+.cast-controls .cast-live-actions button{
+  flex:1 1 calc(50% - .4rem);min-width:0;width:auto;min-height:44px;
+  padding:.52rem .35rem;margin:.2rem;line-height:1.18;text-align:center;
+  font-size:.91rem;border-radius:1.1rem;white-space:normal;text-wrap:balance
+}
+.cast-send,.cast-ways,.cast-actions{min-width:0}
+.cast-now strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cast-setup>.cast-review{margin:0 0 .45rem}
+.cast-send .group-options,.cast-send .group-options>div{margin:0}
+.cast-send .group-options>div{border-radius:1rem;background:#ffffff12;padding:3px}
+.cast-send .group-options button{min-height:42px;padding:.35rem .15rem;border-radius:.85rem;font-size:.91rem}
+.cast-send .group-options button:not([aria-pressed=true]){background:transparent;color:var(--text-dim)}
+.panel .cast-send p{margin:.65rem .2rem .85rem;padding:0;font-size:.86rem;line-height:1.38}
+.cast-actions,.cast-ways{display:flex;align-items:stretch}
+.cast-actions .cta,.cast-ways,.cast-ways button{flex:1 1 0}
+.cast-actions .cta,.cast-ways button{
+  min-width:0;min-height:44px;width:auto;padding:.5rem .2rem;
+  border-radius:2rem;font-size:.92rem;line-height:1.2;justify-content:center
+}
+.cast-ways button{display:flex;align-items:center;background:var(--track);font-weight:600}
+.cast-ways button>svg{margin-right:.4em;flex:none}
+.cast-ways button:hover{background:var(--card-hover)}
+.cast-actions>.cast-ways,.cast-ways button+button{margin-left:.48rem}
+.cast-setup[data-party] .cast-ways{margin:0}
+.cast-setup[data-party] .cast-actions .cta,.cast-setup[data-party] .cast-ways{flex-basis:auto}
+.dimmer>.panel[aria-label="Cast"],.player .bottom-picker>.panel[aria-label="Cast"]{width:min(34rem,100%)}
+.cast-review{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:end;gap:.48rem}
+.cast-preview{min-width:0;display:grid;gap:.28rem;padding:.34rem}
+.cast-preview-image{position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;
+  width:100%;aspect-ratio:2.18/1;max-height:clamp(5rem,22vh,12rem);border-radius:.68rem;background:var(--bg);color:var(--text-dim)}
+.cast-preview-image>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cast-preview-image .audio-cover,.cast-preview-image .poster-fallback{position:absolute;inset:0;display:grid;place-items:center}
+.cast-preview-image .audio-cover svg,.cast-preview-image .poster-fallback img{width:auto;height:55%;max-width:65%;object-fit:contain}
+.cast-preview-label{min-width:0;display:grid;gap:.16rem}
+.cast-preview-label strong,.cast-preview-label small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cast-preview-label small{color:var(--text-dim);font-size:.82rem}
+.cast-review .cast-go,.cast-review .cast-cancel{display:flex;align-items:center;justify-content:center;
+  width:auto;min-height:44px;padding:.45rem .72rem;gap:.4rem;border-radius:2rem;white-space:nowrap;font-size:.9rem}
+.cast-review .cast-go>svg{flex:none}
+.cast-review .cast-cancel{width:44px;padding:0;background:var(--card-hover)}
+.cast-review :is(.cast-go,.cast-cancel):focus-visible,body[data-remote=true] .cast-review button:focus{outline:2px solid var(--text);outline-offset:2px}
+.cast-actions>.cast-ways:only-child{margin-left:0}
+@media(max-width:430px){
+  .cast-review .cast-go{padding-inline:.48rem;font-size:.8rem;gap:.28rem}
+  .cast-review .cast-go>svg{width:15px;height:15px}
+}
+@media(orientation:landscape) and (max-height:420px){
+  .player .bottom-picker>.panel[aria-label="Cast"]{width:min(26rem,100%)}
+  .cast-preview{grid-template-columns:clamp(52px,14vw,86px) minmax(0,1fr);align-items:center;gap:.42rem;padding:.16rem}
+  .cast-preview-image{max-height:43px}
+  .cast-preview-label strong{font-size:.85rem}
+  .cast-preview-label small{font-size:.72rem}
+  .cast-review .cast-go,.cast-review .cast-cancel{min-height:38px}
+  .cast-review .cast-cancel{width:38px}
+}
+.player .bottom-picker .panel[aria-label="Cast"] .panel-content{padding:.2rem .9rem .9rem}
+.player .bottom-picker .panel[aria-label="Cast"] .panel-header{min-height:3rem;padding:.25rem .6rem .15rem 1.1rem}
+@media(orientation:landscape) and (max-height:420px){
+  .player .bottom-picker .panel[aria-label="Cast"] .panel-header{min-height:36px;padding:0 .45rem 0 1rem}
+  .player .bottom-picker .panel[aria-label="Cast"] .panel-content{padding:.12rem .75rem .66rem}
+  .player .cast-send .group-options button{min-height:34px;padding:.3rem .1rem}
+  .player .cast-actions button{min-height:38px;padding:.33rem .1rem;font-size:13px}
+  .player .cast-ways button>svg{width:15px;height:15px;margin-right:.32em}
+  .player .panel .cast-send p{margin:.38rem .15rem .5rem;font-size:12px;line-height:1.27}
+  .player .cast-controls{gap:6px}
+  .player .cast-controls .cast-code{font-size:21px;padding:.32em}
+  .player .cast-controls>p{margin:.2rem 0;padding:0;font-size:12px;line-height:1.3}
+}
+@media(orientation:landscape) and (max-height:340px) and (pointer:fine){
+  .player .cast-send .group-options button{min-height:30px}
+  .player .cast-actions button{min-height:33px}
+  .player .cast-setup[data-party] .cast-ways{margin-top:5px}
+}
+@media(orientation:landscape) and (max-height:540px),(orientation:portrait) and (max-height:940px){
+  .dimmer .panel[aria-label="Cast"] .panel-content,.dimmer .panel[aria-label="Share"] .panel-content,
+  .dimmer .panel[aria-label="Add to library"] .panel-content{padding:.1rem .75rem .68rem}
+  .dimmer .share-menu{gap:6px}
+  .dimmer .share-menu .server-entry{min-height:44px;padding:.5rem .64rem;gap:.66rem;border-radius:1rem}
+  .dimmer .share-menu .server-entry small{margin-top:2px;line-height:1.22}
+  .dimmer .cast-menu h3{padding:0 .42rem;line-height:1.2}
+  .dimmer .cast-menu .mirror-screen{margin:1px 0 0;padding:7px 0 0}
+  .dimmer .panel[aria-label="Add to library"] .panel-content{display:flex;flex-wrap:wrap}
+  .dimmer .panel[aria-label="Add to library"] .choice{
+    flex:1 1 calc(50% - .4rem);min-width:0;min-height:44px;margin:.2rem;
+    justify-content:center;text-align:center;text-wrap:balance;padding:.4rem .3rem;line-height:1.2;border-radius:1rem
+  }
+  .cast-controls .cast-live-actions button{padding:.3rem;font-size:13px;min-height:40px}
+}
+/* Keep the three actions within the half-height portrait popover. */
+@media(orientation:portrait) and (max-height:640px),(orientation:portrait) and (max-width:365px) and (max-height:780px){
+  .dimmer .panel[aria-label="Share"] .panel-header,.dimmer .panel[aria-label="Cast"] .panel-header,
+  .dimmer .panel[aria-label="Add to library"] .panel-header{
+    min-height:48px;padding:4px 6px 0 16px
+  }
+  .dimmer .panel[aria-label="Share"] .panel-content,.dimmer .panel[aria-label="Cast"] .panel-content,
+  .dimmer .panel[aria-label="Add to library"] .panel-content{
+    padding:0 8px 6px
+  }
+  .dimmer .panel[aria-label="Add to library"] .choice{font-size:14px;padding:.3rem;margin:2px}
+  .dimmer .share-menu{gap:4px}
+  .dimmer .share-menu .server-entry{min-height:44px;padding:5px 7px;gap:6px}
+  .dimmer .share-menu .server-entry strong{font-size:14px;line-height:1.2}
+  .dimmer .share-menu .server-entry small{font-size:12px;line-height:1.16}
+  .dimmer .cast-menu h3{font-size:13px}
+  .dimmer .cast-menu .mirror-screen{padding-top:4px;margin-top:0}
+}
+@media(max-height:400px){
+  .dimmer .cast-menu .mirror-screen{margin:0;padding:0;border:0}
+}
+@media(orientation:landscape) and (max-height:360px){
+  .dimmer .share-menu{gap:5px}
+  .dimmer .share-menu .server-entry{min-height:43px;padding:4px 8px;gap:7px}
+  .dimmer .share-menu .server-entry strong{font-size:13px}
+  .dimmer .share-menu .server-entry small{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dimmer .share-menu .server-entry>svg{width:17px;height:17px}
+  .dimmer .cast-menu h3{font-size:12px}
+  .dimmer .panel[aria-label="Add to library"] .choice{padding:.28rem .33rem;font-size:13px}
+  .cast-now{gap:.55rem}
+  .cast-now strong{font-size:14px}
+  .cast-now small{font-size:12px;margin-top:1px}
+  .cast-controls .cast-pair p{font-size:12px;line-height:1.25}
+  .cast-controls .cast-live-actions button{padding:3px;min-height:36px;line-height:1.12}
+}
+
+/* The method and mode screens are the same panel. Only the preview mark
+   and the two action labels change, keeping the anchor and hit targets fixed. */
+.title-cast .title-options>button{box-sizing:border-box;flex:1 1 0;min-width:0}
+.title-cast .title-options>button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+.title-cast .title-picture[data-preview=audio] .art,
+.title-cast .title-picture[data-preview=audio] .matched-art{
+  filter:blur(4px) brightness(.78);transform:scale(1.045)
+}
+.title-cast .cast-art-note,.title-cast .cast-art-camera{
+  position:absolute;z-index:3;display:grid;place-items:center;color:#fff;pointer-events:none
+}
+.title-cast .cast-art-note{inset:0;text-shadow:0 2px 6px #000}
+.title-cast .cast-art-note svg{filter:drop-shadow(0 2px 6px #000a)}
+.title-cast .cast-art-camera{bottom:.6rem;right:.6rem;width:2rem;height:2rem;border-radius:.55rem;background:#0a0a0ac9}
+@media(prefers-reduced-motion:reduce){
+  .title-cast .title-picture .art{transition:none}
+}
+
+/* Home casting keeps all three destinations at the same level. */
+.cast-home-menu>.server-entry{align-self:stretch;min-width:0}
+.server.cast-library{display:flex;flex-flow:column nowrap;align-items:stretch;gap:.55rem;min-width:0}
+.cast-library .server-search{margin:.15rem 0 .25rem;min-width:0}
+.cast-library .server-search .query{width:100%;min-width:0;max-width:none;box-sizing:border-box}
+.cast-library-cards{display:block;min-width:0}
+.cast-library .cast-library-card+.cast-library-card{margin-top:.65rem}
+.cast-library .server-entry.cast-library-card{
+  display:flex;width:100%;min-width:0;box-sizing:border-box;
+  flex-direction:column;align-items:stretch;gap:.42rem;padding:.4rem;
+  justify-content:flex-start;text-align:start;border-radius:.95rem;
+}
+.cast-library .cast-library-card .cast-library-art{
+  position:relative;isolation:isolate;display:block;overflow:hidden;flex:none;
+  width:100%;aspect-ratio:1.9;min-height:0;border-radius:.65rem;background:var(--bg);
+}
+.cast-library-art>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cast-library-art .audio-cover{position:absolute;inset:0;display:grid;place-items:center}
+.cast-library-art .audio-cover svg{width:auto;height:48%;max-width:60%}
+.cast-library .cast-library-card .cast-library-label{display:block;min-width:0;padding:0 .2rem .2rem}
+.cast-library-label strong,.cast-library-label small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cast-library-card:focus-visible,body[data-remote=true] .cast-library-card:focus{
+  outline:2px solid var(--text);outline-offset:-2px
+}
+@supports not (aspect-ratio:2){
+  .cast-library .cast-library-card .cast-library-art{height:0;padding-top:52.63%}
+}
+@media(max-width:380px){
+  .cast-library .server-entry.cast-library-card{padding:.32rem;gap:.3rem}
+  .cast-library-label strong{font-size:.86rem}
+  .cast-library-label small{font-size:.74rem}
+}
+
+/* Only the Home Cast library and its separate series view use this shape. */
+.dimmer>.panel[data-cast-screen]:not([data-cast-screen=menu]){width:min(514px,100%)}
+.dimmer>.panel[data-cast-screen]:not([data-cast-screen=menu]) .panel-content{padding-inline:clamp(.62rem,1.3vw,1.18rem)}
+@media(orientation:landscape){
+  .app .dimmer>.panel[data-cast-screen=menu]{width:var(--panel-default-width)}
+  .cast-home-menu>.server-entry{align-self:stretch;width:100%}
+}
+.server.cast-library{margin-top:0}
+.cast-library .server-entry.cast-library-card{
+  display:block;position:relative;isolation:isolate;overflow:hidden;
+  aspect-ratio:2.34;min-height:0;padding:0;border:1px solid #fff2;border-radius:1.14rem;background:var(--card)
+}
+.cast-library .cast-library-card .cast-library-art{
+  position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;border-radius:inherit
+}
+.cast-library .cast-library-card+.cast-library-card{margin-top:1.18rem}
+.cast-library .cast-library-card .cast-library-label,.cast-series-poster>span:last-child{
+  box-sizing:border-box;position:absolute;z-index:2;inset:auto 0 0;display:flex;align-items:end;
+  justify-content:space-between;gap:.75rem;padding:1.5rem .9rem .7rem;background:linear-gradient(transparent,#000d);
+  color:white;text-align:start;white-space:nowrap
+}
+.cast-library .cast-library-label strong,.cast-series-poster strong{
+  font-size:clamp(1.03rem,1.7vw,1.5rem);font-weight:780;line-height:1.17;
+  letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:white
+}
+.cast-library .cast-library-label small,.cast-series-poster b{
+  flex:none;font-size:clamp(.76rem,1vw,.95rem);font-weight:680;line-height:1.18;
+  font-variant-numeric:tabular-nums;color:white;margin:0
+}
+.cast-library .cast-library-card .cast-library-label[data-movie-runtime]{
+  justify-content:flex-start;align-items:baseline;gap:0
+}
+.cast-library .cast-library-label[data-movie-runtime]>small{margin-left:.5rem}
+.cast-episode-picker{display:grid;gap:.75rem;min-width:0}
+.cast-series-poster{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:2.34;border-radius:1.14rem;background:var(--card)}
+.cast-series-poster>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cast-episode-picker .seasons{margin:0}
+.cast-episode-chips{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.58rem}
+.cast-episode-chips>button{
+  min-height:46px;min-width:0;display:flex;align-items:center;gap:.5rem;
+  padding:.42rem .68rem;border:1px solid #fff3;border-radius:.82rem;background:var(--card-hover);text-align:start
+}
+.cast-episode-chips>button[aria-pressed=true]{border-color:var(--text)}
+.cast-episode-chips>button i{
+  width:1.15rem;height:1.15rem;flex:none;display:grid;place-items:center;border-radius:.28rem;border:1px solid var(--text-dim)
+}
+.cast-episode-chips>button[aria-pressed=true] i{background:var(--text);color:var(--bg);border-color:var(--text)}
+.cast-episode-chips strong{font-size:clamp(.8rem,1.08vw,1.02rem);font-weight:680;white-space:nowrap}
+.cast-episode-chips small{margin-inline-start:auto;font-size:clamp(.7rem,.95vw,.88rem);font-weight:550;color:var(--text-dim);font-variant-numeric:tabular-nums}
+.cast-episode-actions>button{flex:1 1 0;min-width:0;width:auto;border-radius:999px}
+.cast-episode-actions>button+button{margin-left:12px}
+.cast-episode-actions>.cta.light:enabled{background:white;color:#111}
+.cast-episode-timeline{
+  position:absolute;z-index:2;left:.7rem;right:.7rem;bottom:.6rem;display:flex;gap:.65rem;align-items:center;
+  padding:.35rem .5rem;border-radius:.55rem;background:#000b;color:white;font-variant-numeric:tabular-nums
+}
+.cast-episode-timeline>span{flex:1;height:3px;border-radius:3px;background:#fff6;overflow:hidden}
+.cast-episode-timeline i{display:block;height:100%;background:#fff;border-radius:3px}
+.cast-episode-timeline b{font-size:.88rem;font-weight:700}
+@supports not (aspect-ratio:2){
+  .cast-library .server-entry.cast-library-card,.cast-series-poster{height:0;padding-top:42.735%}
+  .cast-library .cast-library-card .cast-library-art{height:100%;padding-top:0}
+}
+@media(max-width:410px){
+  .cast-episode-chips{gap:.38rem}
+  .cast-episode-chips>button{gap:.32rem;padding:.32rem .38rem}
+  .cast-episode-chips>button i{width:1rem;height:1rem}
+}
+
+.seasons button .season-episode-count{
+  box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;
+  width:1.38rem;height:1.38rem;margin:0 0 0 .38rem;vertical-align:middle;
+  border:1px solid var(--text-dim);border-radius:50%;background:var(--card-hover);color:var(--text);
+  font-size:.75rem;font-weight:700;line-height:1;font-variant-numeric:tabular-nums
+}
+.seasons button[aria-pressed=true] .season-episode-count{
+  border-color:var(--text);background:var(--text);color:var(--bg)
+}
+.cast-episode-picker .local-episode-availability,
+.share-episode-summary .local-episode-availability{
+  display:block;color:var(--text-dim);font-size:.88rem;line-height:1.2;margin:0
+}
+.share-episode-summary output{display:block;margin-top:.18rem}
+
+/* Movie Details uses one Cast mode frame for video and audio previews.
+   Do not resize the methods dialog, library, episode chooser or player controls. */
+.movie-cast-meta{min-width:0;display:grid;gap:2px;position:relative}
+.movie-cast-meta>div{display:flex;align-items:center;justify-content:space-between;gap:.5rem;min-width:0}
+.movie-cast-meta strong{
+  min-width:0;overflow:hidden;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;
+  font-size:1.2rem;font-weight:800;line-height:1.17;letter-spacing:-.035em;text-wrap:balance
+}
+.movie-cast-kind{position:absolute;right:0;bottom:0;display:grid;place-items:center;width:1.2em;height:1.2em}
+.movie-cast-meta small{color:var(--text);font-variant-numeric:tabular-nums;line-height:1.2}
+.movie-cast-meta svg{flex:none;width:1.2rem;height:1.2rem}
+.dimmer>.panel[data-movie-cast-mode] .title-options>button{min-height:44px}
+.dimmer>.panel[data-movie-cast-mode] .title-options[data-movie-audio-preview]>button{background:#202020;color:white}
+.dimmer>.panel[data-movie-cast-mode] .title-options[data-movie-audio-preview=false]>button:first-child,
+.dimmer>.panel[data-movie-cast-mode] .title-options[data-movie-audio-preview=true]>button:last-child{background:white;color:#090909}
+@media(orientation:landscape) and (min-width:1100px) and (min-height:650px){
+  /* Keep the same frame across both Movie Details stages on Windows and TV.
+     Size the real layout and never shrink the 44px action targets. */
+  .app .dimmer>.panel[data-movie-cast-mode],
+  body[data-device=windows] .app .dimmer>.panel[data-movie-cast-method],
+  body.tv[data-device=android] .app .dimmer>.panel[data-movie-cast-method]{
+    --movie-cast-flow-gap:max(5px,calc(1.471vh - 5.591px));
+    --movie-cast-title-size:max(24px,calc(2.206vh + 8.117px));
+    --movie-cast-title-line:max(26.4px,calc(3.199vh + 3.367px));
+    --movie-cast-small-size:max(14px,calc(2.206vh - 1.883px));
+    --movie-cast-small-line:max(15.82px,calc(3.007vh - 5.83px));
+    width:min(calc(32.459vw + .525px),var(--menu-width,100%));border-radius:clamp(19px,calc(1.103vh + 11.06px),24px)
+  }
+  .app .dimmer>.panel[data-movie-cast-mode][data-anchored=top],
+  body[data-device=windows] .app .dimmer>.panel[data-movie-cast-method][data-anchored=top],
+  body.tv[data-device=android] .app .dimmer>.panel[data-movie-cast-method][data-anchored=top]{
+    left:auto;right:clamp(14px,3.596vw,65px);top:max(var(--menu-top),10.484vh)
+  }
+  .app .dimmer>.panel[data-movie-cast-mode]>.panel-header,
+  body[data-device=windows] .app .dimmer>.panel[data-movie-cast-method]>.panel-header,
+  body.tv[data-device=android] .app .dimmer>.panel[data-movie-cast-method]>.panel-header{
+    min-height:max(50px,calc(9.559vh - 18.825px));
+    padding:max(0px,calc(2.574vh - 18.533px)) max(7px,calc(2.574vh - 11.533px))
+      max(0px,calc(2.206vh - 15.883px)) max(8px,calc(1.471vh - 2.591px));
+    gap:max(5px,calc(.735vh - .292px));box-sizing:border-box
+  }
+  .app .dimmer>.panel[data-movie-cast-mode]>.panel-header h2,
+  body[data-device=windows] .app .dimmer>.panel[data-movie-cast-method]>.panel-header h2,
+  body.tv[data-device=android] .app .dimmer>.panel[data-movie-cast-method]>.panel-header h2{
+    font-size:max(22px,calc(2.941vh + .825px))
+  }
+  .app .dimmer>.panel[data-movie-cast-mode]>.panel-content,
+  body[data-device=windows] .app .dimmer>.panel[data-movie-cast-method]>.panel-content,
+  body.tv[data-device=android] .app .dimmer>.panel[data-movie-cast-method]>.panel-content{
+    padding:0 max(12px,calc(.656vw + 4.603px)) max(10px,calc(4.044vh - 18.117px)) max(13px,calc(1.639vw - 4.98px))
+  }
+  .app .dimmer>.panel[data-movie-cast-mode] .title-pop,
+  body[data-device=windows] .app .dimmer>.panel[data-movie-cast-method] .title-pop,
+  body.tv[data-device=android] .app .dimmer>.panel[data-movie-cast-method] .title-pop{gap:var(--movie-cast-flow-gap)}
+  .app .dimmer>.panel[data-movie-cast-mode] .title-picture,
+  body[data-device=windows] .app .dimmer>.panel[data-movie-cast-method] .title-picture,
+  body.tv[data-device=android] .app .dimmer>.panel[data-movie-cast-method] .title-picture{
+    height:auto;max-height:27vh;aspect-ratio:477/205;border-radius:clamp(17px,calc(1.471vh + 6.409px),24px)
+  }
+  .app .dimmer>.panel[data-movie-cast-mode] .cast-art-note svg{
+    width:clamp(42px,5.645vh,64px);height:clamp(42px,5.645vh,64px)
+  }
+  .app .dimmer>.panel[data-movie-cast-mode] .cast-art-camera{
+    --movie-camera-size:max(32px,calc(2.574vh + 13.467px));
+    width:var(--movie-camera-size);height:var(--movie-camera-size);background:transparent;bottom:5px;right:10px
+  }
+  .app .dimmer>.panel[data-movie-cast-mode] .cast-art-camera svg{
+    width:var(--movie-camera-size);height:var(--movie-camera-size);filter:drop-shadow(0 1px 2px #000a)
+  }
+  .app .dimmer>.panel[data-movie-cast-mode] .movie-cast-meta strong{
+    font-size:var(--movie-cast-title-size);line-height:var(--movie-cast-title-line)
+  }
+  .app .dimmer>.panel[data-movie-cast-mode] .movie-cast-meta small{
+    font-size:var(--movie-cast-small-size);line-height:var(--movie-cast-small-line)
+  }
+  body.tv[data-device=android] .app .dimmer>.panel[data-movie-cast-method] .title-pop>strong{
+    font-size:var(--movie-cast-title-size);line-height:var(--movie-cast-title-line)
+  }
+  body.tv[data-device=android] .app .dimmer>.panel[data-movie-cast-method] .title-pop>small{
+    font-size:var(--movie-cast-small-size);line-height:var(--movie-cast-small-line);
+    margin-top:calc(2px - var(--movie-cast-flow-gap))
+  }
+  .app .dimmer>.panel[data-movie-cast-mode] .movie-cast-meta svg{
+    width:max(21px,calc(1.471vh + 10.409px));height:max(21px,calc(1.471vh + 10.409px))
+  }
+  .app .dimmer>.panel[data-movie-cast-mode] .title-options,
+  body[data-device=windows] .app .dimmer>.panel[data-movie-cast-method] .title-options,
+  body.tv[data-device=android] .app .dimmer>.panel[data-movie-cast-method] .title-options{
+    margin-top:max(5px,calc(4.412vh - 26.765px))
+  }
+  .app .dimmer>.panel[data-movie-cast-mode] .title-options>button,
+  body[data-device=windows] .app .dimmer>.panel[data-movie-cast-method] .title-options>button,
+  body.tv[data-device=android] .app .dimmer>.panel[data-movie-cast-method] .title-options>button{
+    min-height:max(44px,calc(5.147vh + 6.941px));border-radius:max(22px,calc(1.471vh + 11.409px));
+    font-size:max(17px,calc(1.103vh + 9.059px));gap:max(7px,calc(.735vh + 1.708px));
+    padding:max(3.78px,calc(2.552vh - 14.595px)) .2rem
+  }
+  .app .dimmer>.panel[data-movie-cast-mode] .title-options>button+button,
+  body[data-device=windows] .app .dimmer>.panel[data-movie-cast-method] .title-options>button+button,
+  body.tv[data-device=android] .app .dimmer>.panel[data-movie-cast-method] .title-options>button+button{
+    margin-left:9px
+  }
+  .app .dimmer>.panel[data-movie-cast-mode] .title-options>button:first-child svg,
+  body[data-device=windows] .app .dimmer>.panel[data-movie-cast-method] .title-options>button:first-child svg,
+  body.tv[data-device=android] .app .dimmer>.panel[data-movie-cast-method] .title-options>button:first-child svg{
+    width:max(26px,calc(3.309vh + 2.176px));height:max(26px,calc(3.309vh + 2.176px))
+  }
+  .app .dimmer>.panel[data-movie-cast-mode] .title-options>button:last-child svg,
+  body[data-device=windows] .app .dimmer>.panel[data-movie-cast-method] .title-options>button:last-child svg,
+  body.tv[data-device=android] .app .dimmer>.panel[data-movie-cast-method] .title-options>button:last-child svg{
+    width:max(26px,calc(1.471vh + 15.409px));height:max(26px,calc(1.471vh + 15.409px))
+  }
+}
+@supports not (aspect-ratio:2){
+  @media(orientation:landscape) and (min-width:1100px) and (min-height:650px){
+    .app .dimmer>.panel[data-movie-cast-mode] .title-picture,
+    body[data-device=windows] .app .dimmer>.panel[data-movie-cast-method] .title-picture,
+    body.tv[data-device=android] .app .dimmer>.panel[data-movie-cast-method] .title-picture{
+      height:min(calc(12.967vw - .526px),27vh)
+    }
+  }
+}
+
+/* At TV-sized landscape viewports, open Movie Details' methods at the same
+   width as Cast mode. Other Cast entry points and the larger opener retain their layout. */
+@media(orientation:landscape) and (min-width:1100px) and (max-width:1366px) and (min-height:650px){
+  .app .dimmer>.panel[data-movie-cast-method]{
+    width:min(calc(32.459vw + .525px),var(--menu-width,100%));border-radius:19px
+  }
+  .app .dimmer>.panel[data-movie-cast-method][data-anchored=top]{
+    left:auto;right:clamp(14px,3.596vw,65px);top:max(var(--menu-top),10.484vh)
+  }
+  .app .dimmer>.panel[data-movie-cast-method]>.panel-header{min-height:50px;padding:0 7px 0 8px;gap:5px}
+  .app .dimmer>.panel[data-movie-cast-method]>.panel-header h2{font-size:22px}
+  .app .dimmer>.panel[data-movie-cast-method]>.panel-content{
+    padding:0 max(12px,calc(.656vw + 4.603px)) 11px max(13px,calc(1.639vw - 4.98px))
+  }
+  .app .dimmer>.panel[data-movie-cast-method] .title-pop{gap:5px}
+  .app .dimmer>.panel[data-movie-cast-method] .title-picture{
+    height:auto;max-height:27vh;aspect-ratio:477/205;border-radius:17px
+  }
+  .app .dimmer>.panel[data-movie-cast-method] .title-pop>strong{font-size:24px;line-height:1.1}
+  .app .dimmer>.panel[data-movie-cast-method] .title-options{margin-top:5px}
+  .app .dimmer>.panel[data-movie-cast-method] .title-options>button{
+    min-height:44px;border-radius:22px;font-size:17px;gap:7px;padding:.24rem .22rem
+  }
+  .app .dimmer>.panel[data-movie-cast-method] .title-options>button+button{margin-left:9px}
+  .app .dimmer>.panel[data-movie-cast-method] .title-options>button svg{width:26px;height:26px}
+  @supports not (aspect-ratio:2){
+    .app .dimmer>.panel[data-movie-cast-method] .title-picture{height:min(calc(12.967vw - .526px),27vh)}
+  }
+}
+
+/* Keep Methods and mode stable in a Windows app window, including DPI-reduced
+   viewports. Equal type slots avoid changing height with the shorter "Movie"
+   label instead of the current playback timestamp. */
+@media(orientation:landscape){
+  body[data-device=windows] .app .dimmer>.panel[data-movie-cast-method] .title-pop>strong{
+    font-size:var(--movie-cast-title-size,1.2rem);line-height:var(--movie-cast-title-line,1.17)
+  }
+  body[data-device=windows] .app .dimmer>.panel[data-movie-cast-method] .title-pop>small{
+    font-size:var(--movie-cast-small-size,.8333rem);line-height:var(--movie-cast-small-line,1.2);
+    margin-top:calc(2px - var(--movie-cast-flow-gap,.55rem))
+  }
+}
+@media(orientation:landscape) and (max-width:1099px),(orientation:landscape) and (max-height:649px){
+  body[data-device=windows] .app .dimmer>.panel:is([data-movie-cast-method],[data-movie-cast-mode]){
+    --movie-cast-flow-gap:5px;--movie-cast-title-size:clamp(18px,2.18vw,24px);--movie-cast-title-line:1.12;
+    --movie-cast-small-size:clamp(12px,1.28vw,14px);--movie-cast-small-line:1.18;
+    width:min(max(264px,calc(32.459vw + .525px)),var(--menu-width,100%));border-radius:18px
+  }
+  body[data-device=windows] .app .dimmer>.panel:is([data-movie-cast-method],[data-movie-cast-mode])[data-anchored=top]{
+    left:auto;right:clamp(14px,3.596vw,65px);top:max(var(--menu-top),10.484vh)
+  }
+  body[data-device=windows] .app .dimmer>.panel:is([data-movie-cast-method],[data-movie-cast-mode])>.panel-header{
+    min-height:50px;padding:0 7px 0 8px;gap:5px;box-sizing:border-box
+  }
+  body[data-device=windows] .app .dimmer>.panel:is([data-movie-cast-method],[data-movie-cast-mode])>.panel-header h2{font-size:21px}
+  body[data-device=windows] .app .dimmer>.panel:is([data-movie-cast-method],[data-movie-cast-mode])>.panel-header>.tool{
+    min-width:44px;min-height:44px
+  }
+  body[data-device=windows] .app .dimmer>.panel:is([data-movie-cast-method],[data-movie-cast-mode])>.panel-content{padding:0 11px 10px}
+  body[data-device=windows] .app .dimmer>.panel:is([data-movie-cast-method],[data-movie-cast-mode]) .title-pop{gap:var(--movie-cast-flow-gap)}
+  body[data-device=windows] .app .dimmer>.panel:is([data-movie-cast-method],[data-movie-cast-mode]) .title-picture{
+    height:auto;max-height:21vh;aspect-ratio:477/205;border-radius:15px
+  }
+  body[data-device=windows] .app .dimmer>.panel[data-movie-cast-mode] .movie-cast-meta strong{
+    font-size:var(--movie-cast-title-size);line-height:var(--movie-cast-title-line)
+  }
+  body[data-device=windows] .app .dimmer>.panel[data-movie-cast-mode] .movie-cast-meta small{
+    font-size:var(--movie-cast-small-size);line-height:var(--movie-cast-small-line)
+  }
+  body[data-device=windows] .app .dimmer>.panel:is([data-movie-cast-method],[data-movie-cast-mode]) .title-options{margin-top:5px}
+  body[data-device=windows] .app .dimmer>.panel:is([data-movie-cast-method],[data-movie-cast-mode]) .title-options>button{
+    min-height:44px;border-radius:18px;font-size:clamp(12px,1.58vw,17px);gap:5px;padding:3px 2px
+  }
+  body[data-device=windows] .app .dimmer>.panel:is([data-movie-cast-method],[data-movie-cast-mode]) .title-options>button+button{margin-left:8px}
+  body[data-device=windows] .app .dimmer>.panel:is([data-movie-cast-method],[data-movie-cast-mode]) .title-options>button svg{width:20px;height:20px}
+}
+
+/* Movie Details uses the approved Movie Share opener's outer size, but keeps
+   the Cast toolbar anchor and its title, timestamp and media choices. */
+@supports(aspect-ratio:2){
+@media(orientation:landscape){
+  body[data-device=windows] .app .dimmer>.panel:is([data-movie-cast-method],[data-movie-cast-mode]),
+  body.tv[data-device=android] .app .dimmer>.panel:is([data-movie-cast-method],[data-movie-cast-mode]){
+    --movie-open-width:min(var(--menu-width,100%),clamp(248px,27.13vw,max(430px,22rem)));
+    --movie-open-room:clamp(0px,min(calc(100vw - 1280px),calc((100vh - 720px) * 1.121324)),305px);
+    --movie-open-left:calc(17px + var(--movie-open-room) * .016393);
+    --movie-open-right:calc(21px + var(--movie-open-room) * .016393);
+    --movie-open-poster-limit:27vh;
+    --movie-open-title:max(1.3rem,calc(22px + var(--movie-open-room) * .045902));
+    --movie-open-action:calc(44px + var(--movie-open-room) * .02623);
+    --movie-open-art:min(var(--movie-open-poster-limit),calc((var(--movie-open-width) - 2px - var(--movie-open-left) - var(--movie-open-right)) / 2.08));
+    --movie-open-height:calc(50px + var(--movie-open-art) + var(--movie-open-action) + var(--movie-open-title) * 1.17 + var(--movie-open-room) * .131147);
+    --movie-cast-flow-gap:clamp(5px,1vh,9px);
+    --movie-cast-title-size:clamp(17px,1.8vw,28.5px);
+    --movie-cast-title-line:1.2;
+    --movie-cast-small-size:clamp(12px,1.4vw,18px);
+    --movie-cast-small-line:1.2;
+    width:var(--movie-open-width);height:min(var(--menu-height,90vh),var(--movie-open-height));border-radius:20px
+  }
+  body[data-device=windows] .app .dimmer>.panel:is([data-movie-cast-method],[data-movie-cast-mode])[data-anchored=top],
+  body.tv[data-device=android] .app .dimmer>.panel:is([data-movie-cast-method],[data-movie-cast-mode])[data-anchored=top]{
+    left:auto;right:clamp(14px,3.596vw,65px);top:max(var(--menu-top),10.484vh)
+  }
+  body[data-device=windows] .app .dimmer>.panel:is([data-movie-cast-method],[data-movie-cast-mode])>.panel-header,
+  body.tv[data-device=android] .app .dimmer>.panel:is([data-movie-cast-method],[data-movie-cast-mode])>.panel-header{
+    min-height:44px;padding:0 8px;gap:6px;box-sizing:border-box
+  }
+  body[data-device=windows] .app .dimmer>.panel:is([data-movie-cast-method],[data-movie-cast-mode])>.panel-header>h2,
+  body.tv[data-device=android] .app .dimmer>.panel:is([data-movie-cast-method],[data-movie-cast-mode])>.panel-header>h2{
+    font-size:clamp(19px,1.85vw,28px)
+  }
+  body[data-device=windows] .app .dimmer>.panel:is([data-movie-cast-method],[data-movie-cast-mode])>.panel-header>.tool,
+  body.tv[data-device=android] .app .dimmer>.panel:is([data-movie-cast-method],[data-movie-cast-mode])>.panel-header>.tool{
+    width:44px;height:44px;min-width:44px;min-height:44px
+  }
+  body[data-device=windows] .app .dimmer>.panel:is([data-movie-cast-method],[data-movie-cast-mode])>.panel-content,
+  body.tv[data-device=android] .app .dimmer>.panel:is([data-movie-cast-method],[data-movie-cast-mode])>.panel-content{
+    display:flex;flex-direction:column;flex:1 1 auto;min-height:0;
+    padding:0 var(--movie-open-right) clamp(8px,1.3vh,13px) var(--movie-open-left)
+  }
+  body[data-device=windows] .app .dimmer>.panel:is([data-movie-cast-method],[data-movie-cast-mode]) .cast-controls,
+  body.tv[data-device=android] .app .dimmer>.panel:is([data-movie-cast-method],[data-movie-cast-mode]) .cast-controls{
+    display:flex;flex-direction:column;flex:1
+  }
+  body[data-device=windows] .app .dimmer>.panel:is([data-movie-cast-method],[data-movie-cast-mode]) .title-pop,
+  body.tv[data-device=android] .app .dimmer>.panel:is([data-movie-cast-method],[data-movie-cast-mode]) .title-pop{
+    flex:1;gap:var(--movie-cast-flow-gap);min-height:0
+  }
+  body[data-device=windows] .app .dimmer>.panel:is([data-movie-cast-method],[data-movie-cast-mode]) .title-picture,
+  body.tv[data-device=android] .app .dimmer>.panel:is([data-movie-cast-method],[data-movie-cast-mode]) .title-picture{
+    flex:1 1 0;min-height:48px;max-height:none;height:auto;aspect-ratio:auto;border-radius:14px
+  }
+  body[data-device=windows] .app .dimmer>.panel:is([data-movie-cast-method],[data-movie-cast-mode]) .movie-cast-meta strong,
+  body.tv[data-device=android] .app .dimmer>.panel:is([data-movie-cast-method],[data-movie-cast-mode]) .movie-cast-meta strong{
+    font-size:var(--movie-cast-title-size);line-height:var(--movie-cast-title-line)
+  }
+  body[data-device=windows] .app .dimmer>.panel:is([data-movie-cast-method],[data-movie-cast-mode]) .movie-cast-meta small,
+  body.tv[data-device=android] .app .dimmer>.panel:is([data-movie-cast-method],[data-movie-cast-mode]) .movie-cast-meta small{
+    font-size:var(--movie-cast-small-size);line-height:var(--movie-cast-small-line)
+  }
+  body[data-device=windows] .app .dimmer>.panel:is([data-movie-cast-method],[data-movie-cast-mode]) .movie-cast-meta svg,
+  body.tv[data-device=android] .app .dimmer>.panel:is([data-movie-cast-method],[data-movie-cast-mode]) .movie-cast-meta svg{
+    width:.85em;height:.85em
+  }
+  body[data-device=windows] .app .dimmer>.panel:is([data-movie-cast-method],[data-movie-cast-mode]) .title-options,
+  body.tv[data-device=android] .app .dimmer>.panel:is([data-movie-cast-method],[data-movie-cast-mode]) .title-options{
+    margin:0
+  }
+  body[data-device=windows] .app .dimmer>.panel:is([data-movie-cast-method],[data-movie-cast-mode]) .title-options>button,
+  body.tv[data-device=android] .app .dimmer>.panel:is([data-movie-cast-method],[data-movie-cast-mode]) .title-options>button{
+    height:var(--movie-open-action);min-height:var(--movie-open-action);padding:3px 2px;gap:clamp(5px,.6vw,9px);
+    font-size:clamp(12px,1.34vw,18px);line-height:1.06;border-radius:22px;text-align:center
+  }
+  body[data-device=windows] .app .dimmer>.panel:is([data-movie-cast-method],[data-movie-cast-mode]) .title-options>button+button,
+  body.tv[data-device=android] .app .dimmer>.panel:is([data-movie-cast-method],[data-movie-cast-mode]) .title-options>button+button{
+    margin-left:calc(10px + var(--movie-open-room) * .006557)
+  }
+  body[data-device=windows] .app .dimmer>.panel:is([data-movie-cast-method],[data-movie-cast-mode]) .title-options>button svg,
+  body.tv[data-device=android] .app .dimmer>.panel:is([data-movie-cast-method],[data-movie-cast-mode]) .title-options>button svg{
+    width:clamp(16px,1.8vw,27px);height:clamp(16px,1.8vw,27px)
+  }
+}
+@media(orientation:landscape) and (max-height:540px){
+  body[data-device=windows] .app .dimmer>.panel:is([data-movie-cast-method],[data-movie-cast-mode]),
+  body.tv[data-device=android] .app .dimmer>.panel:is([data-movie-cast-method],[data-movie-cast-mode]){
+    --movie-open-poster-limit:22vh
+  }
+}
+@media(orientation:landscape) and (max-width:1200px){
+  body[data-device=windows] .app .dimmer>.panel:is([data-movie-cast-method],[data-movie-cast-mode]) .movie-cast-meta,
+  body.tv[data-device=android] .app .dimmer>.panel:is([data-movie-cast-method],[data-movie-cast-mode]) .movie-cast-meta{
+    margin-inline:-8px -11px
+  }
+}
+}
+
+/* Movie method and mode use the same 400 x 358 frame at 1228 x 757. */
+@media(orientation:landscape) and (min-width:1100px) and (min-height:650px){
+  .app .dimmer>.panel[role=dialog]:is([data-movie-cast-method],[data-movie-cast-mode])[data-anchored=top]{
+    --movie-open-width:min(32.57vw,54vh,540px,var(--menu-width,100%));
+    --movie-open-height:clamp(318px,47.3vh,480px);
+    --movie-open-left:1.25vw;--movie-open-right:1.1vw;
+    --movie-cast-title-size:clamp(22px,2vw,32px);
+    --movie-cast-small-size:clamp(14px,1.3vw,20px);
+    --movie-open-action:clamp(44px,5.94vh,60px);
+    right:4vw;top:10vh
+  }
+  .app .dimmer>.panel[role=dialog]:is([data-movie-cast-method],[data-movie-cast-mode])[data-anchored=top]>.panel-header{
+    min-height:7.8vh
+  }
+  .app .dimmer>.panel[role=dialog]:is([data-movie-cast-method],[data-movie-cast-mode])[data-anchored=top]>.panel-content{
+    padding-bottom:2.35vh
+  }
+  .app .dimmer>.panel[role=dialog]:is([data-movie-cast-method],[data-movie-cast-mode])[data-anchored=top] .title-options{
+    margin-top:1.4vh
+  }
+}

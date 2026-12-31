@@ -1,0 +1,14 @@
+.pair-form .query,.pair-form .cta{min-width:0;height:3.25rem;min-height:44px;line-height:1.1}
+.pair-form .query{border-radius:.9rem;font-size:clamp(15px,1.22rem,30px);letter-spacing:.1em;caret-color:var(--accent-text)}
+.pair-form .cta{padding:.4rem 1rem}
+.pair-form label{line-height:1.35}
+.pair-form .code-pad{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.44rem}
+.code-pad button{height:2.6rem;min-height:32px;border-radius:.8rem;background:var(--card-hover);font-size:1.05rem;font-weight:600;font-variant-numeric:tabular-nums}
+.code-pad button:nth-last-child(2){grid-column:6;grid-row:1;font-size:.77rem}
+.code-pad button:focus{background:var(--text);color:var(--black)}
+.tv .pair-form{padding:.35rem;scroll-margin-block:.5rem}
+.tv .pair-form .query:focus{outline:2px solid var(--accent-text);outline-offset:1px}
+@media(max-width:350px){
+  .pair-form .cta{padding:.3rem .7rem;font-size:.93rem}
+  .pair-form .query{letter-spacing:.04em}
+}

@@ -1,0 +1,252 @@
+aa|aar|Afar
+af|afr|Afrikaans
+agq|agq|Aghem
+ak|aka|Akan
+am|amh|Amharic
+arn|arn|Mapuche
+ar|ara|Arabic
+asa|asa|Asu
+ast|ast|Asturian
+as|asm|Assamese
+az|aze|Azerbaijani
+bas|bas|Basaa
+ba|bak|Bashkir
+bem|bem|Bemba
+bez|bez|Bena
+be|bel|Belarusian
+bgc|bgc|Haryanvi
+bg|bul|Bulgarian
+bho|bho|Bhojpuri
+bin|bin|Edo
+bm|bam|Bamanankan
+bn|ben|Bangla
+bo|bod|Tibetan
+brx|brx|Bodo
+br|bre|Breton
+bs|bos|Bosnian
+byn|byn|Blin
+ca|cat|Catalan
+ccp|ccp|Chakma
+ceb|ceb|Cebuano
+ce|che|Chechen
+cgg|cgg|Chiga
+chr|chr|Cherokee
+ckb|ckb|Central Kurdish
+co|cos|Corsican
+cs|ces|Czech
+cu|chu|Church Slavic
+cv|chv|Chuvash
+cy|cym|Welsh
+dav|dav|Taita
+da|dan|Danish
+de|deu|German
+dje|dje|Zarma
+doi|doi|Dogri
+dsb|dsb|Lower Sorbian
+dua|dua|Duala
+dv|div|Divehi
+dyo|dyo|Jola-Fonyi
+dz|dzo|Dzongkha
+ebu|ebu|Embu
+ee|ewe|Ewe
+el|ell|Greek
+en|eng|English
+eo|epo|Esperanto
+es|spa|Spanish
+et|est|Estonian
+eu|eus|Basque
+ewo|ewo|Ewondo
+fa|fas|Persian
+ff|ful|Fula
+fil|fil|Filipino
+fi|fin|Finnish
+fo|fao|Faroese
+fr|fra|French
+fur|fur|Friulian
+fy|fry|Western Frisian
+ga|gle|Irish
+gd|gla|Scottish Gaelic
+gl|glg|Galician
+gn|grn|Guarani
+gsw|gsw|Swiss German
+guz|guz|Gusii
+gu|guj|Gujarati
+gv|glv|Manx
+haw|haw|Hawaiian
+ha|hau|Hausa
+he|heb|Hebrew
+hi|hin|Hindi
+hr|hrv|Croatian
+hsb|hsb|Upper Sorbian
+hu|hun|Hungarian
+hy|hye|Armenian
+ia|ina|Interlingua
+ibb|ibb|Ibibio
+id|ind|Indonesian
+ig|ibo|Igbo
+ii|iii|Yi
+is|isl|Icelandic
+it|ita|Italian
+iu|iku|Inuktitut
+ja|jpn|Japanese
+jgo|jgo|Ngomba
+jmc|jmc|Machame
+jv|jav|Javanese
+kab|kab|Kabyle
+kam|kam|Kamba
+ka|kat|Georgian
+kde|kde|Makonde
+kea|kea|Kabuverdianu
+kgp|kgp|Kaingang
+khq|khq|Koyra Chiini
+ki|kik|Kikuyu
+kkj|kkj|Kako
+kk|kaz|Kazakh
+kln|kln|Kalenjin
+kl|kal|Kalaallisut
+km|khm|Khmer
+kn|kan|Kannada
+kok|kok|Konkani
+ko|kor|Korean
+kr|kau|Kanuri
+ksb|ksb|Shambala
+ksf|ksf|Bafia
+ksh|ksh|Colognian
+ks|kas|Kashmiri
+kw|cor|Cornish
+ky|kir|Kyrgyz
+lag|lag|Langi
+la|lat|Latin
+lb|ltz|Luxembourgish
+lg|lug|Ganda
+lkt|lkt|Lakota
+ln|lin|Lingala
+lo|lao|Lao
+lrc|lrc|Northern Luri
+lt|lit|Lithuanian
+luo|luo|Luo
+luy|luy|Luyia
+lu|lub|Luba-Katanga
+lv|lav|Latvian
+mai|mai|Maithili
+mas|mas|Masai
+mer|mer|Meru
+mfe|mfe|Morisyen
+mgh|mgh|Makhuwa-Meetto
+mgo|mgo|Metaʼ
+mg|mlg|Malagasy
+mi|mri|Māori
+mk|mkd|Macedonian
+ml|mal|Malayalam
+mni|mni|Manipuri
+mn|mon|Mongolian
+moh|moh|Mohawk
+mr|mar|Marathi
+ms|msa|Malay
+mt|mlt|Maltese
+mua|mua|Mundang
+my|mya|Burmese
+mzn|mzn|Mazanderani
+naq|naq|Nama
+nb|nob|Norwegian Bokmål
+nds|nds|Low German
+nd|nde|North Ndebele
+ne|nep|Nepali
+nl|nld|Dutch
+nmg|nmg|Kwasio
+nnh|nnh|Ngiemboon
+nn|nno|Norwegian Nynorsk
+no|nor|Norwegian
+nqo|nqo|N’Ko
+nr|nbl|South Ndebele
+nso|nso|Sesotho sa Leboa
+nus|nus|Nuer
+nyn|nyn|Nyankole
+oc|oci|Occitan
+om|orm|Oromo
+or|ori|Odia
+os|oss|Ossetic
+pap|pap|Papiamento
+pa|pan|Punjabi
+pcm|pcm|Nigerian Pidgin
+pl|pol|Polish
+prg|prg|Prussian
+ps|pus|Pashto
+pt|por|Portuguese
+quc|quc|Kʼicheʼ
+qu|que|Quechua
+raj|raj|Rajasthani
+rm|roh|Romansh
+rn|run|Rundi
+rof|rof|Rombo
+ro|ron|Romanian
+ru|rus|Russian
+rwk|rwk|Rwa
+rw|kin|Kinyarwanda
+sah|sah|Yakut
+saq|saq|Samburu
+sat|sat|Santali
+sa|san|Sanskrit
+sbp|sbp|Sangu
+sc|srd|Sardinian
+sd|snd|Sindhi
+seh|seh|Sena
+ses|ses|Koyraboro Senni
+se|sme|Northern Sami
+sg|sag|Sango
+shi|shi|Tachelhit
+si|sin|Sinhala
+sk|slk|Slovak
+sl|slv|Slovenian
+sma|sma|Southern Sami
+smj|smj|Lule Sami
+smn|smn|Inari Sami
+sms|sms|Skolt Sami
+sn|sna|Shona
+so|som|Somali
+sq|sqi|Albanian
+sr|srp|Serbian
+ssy|ssy|Saho
+ss|ssw|siSwati
+st|sot|Sesotho
+su|sun|Sundanese
+sv|swe|Swedish
+sw|swa|Kiswahili
+syr|syr|Syriac
+ta|tam|Tamil
+teo|teo|Teso
+te|tel|Telugu
+tg|tgk|Tajik
+th|tha|Thai
+tig|tig|Tigre
+ti|tir|Tigrinya
+tk|tuk|Turkmen
+tl|tgl|Tagalog
+tn|tsn|Setswana
+to|ton|Tongan
+tr|tur|Turkish
+ts|tso|Xitsonga
+tt|tat|Tatar
+twq|twq|Tasawaq
+tzm|tzm|Central Atlas Tamazight
+ug|uig|Uyghur
+uk|ukr|Ukrainian
+ur|urd|Urdu
+uz|uzb|Uzbek
+vai|vai|Vai
+ve|ven|Venda
+vi|vie|Vietnamese
+vo|vol|Volapük
+vun|vun|Vunjo
+wae|wae|Walser
+wal|wal|Wolaytta
+wo|wol|Wolof
+xh|xho|isiXhosa
+xog|xog|Soga
+yav|yav|Yangben
+yi|yid|Yiddish
+yo|yor|Yoruba
+yrl|yrl|Nheengatu
+zgh|zgh|Standard Moroccan Tamazight
+zh|zho|Chinese
+zu|zul|isiZulu

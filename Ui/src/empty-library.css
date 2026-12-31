@@ -1,0 +1,48 @@
+/* Keep equal space above and below the group. Auto margins collapse in
+   small split windows so that every action can still scroll into view. */
+.app .feed.empty-home{display:flex;flex-direction:column;padding:var(--bar) var(--edge);background:#000;color:#fff}
+.empty-library{flex:none;margin:auto;width:100%;text-align:center}
+.empty-frames{display:block;margin:0 auto;width:clamp(158px,16vw,310px);height:auto;pointer-events:none}
+.empty-library h1{font-size:clamp(29px,2.85vw,58px);font-weight:720;letter-spacing:-.04em;line-height:1.15;margin:.29em 0 .69em}
+.empty-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:center}
+.empty-actions .cta{margin:.46rem;min-height:3.12rem;padding:.78rem 1.43rem;border-radius:100px;white-space:nowrap;
+  letter-spacing:-.018em;font-size:1.04rem;font-weight:650;gap:0;border:1px solid transparent}
+.empty-actions .cta svg{width:1.24em;height:1.24em;flex:none;margin-right:.54em}
+.empty-actions .cta.light{background:#fafafa;color:#090909;box-shadow:0 2px 12px #ffffff12}
+.empty-actions .cta.secondary{border-color:#ffffff1a;background:#4b4b4d;color:#fff}
+@media(hover:hover){
+  .empty-actions .cta.secondary:hover{background-color:#5b5b5e;border-color:#ffffff30}
+  .empty-actions .cta.light:hover{background:#fff;box-shadow:0 2px 22px #ffffff24}
+}
+body[data-remote=true] .empty-home .cta:focus{outline:none;box-shadow:0 0 0 3px #000,0 0 0 5px #ff973f}
+body[data-remote=true] .empty-home .cta.secondary:focus{background-color:#5b5b5e}
+@media (orientation:landscape) and (min-width:850px) and (min-height:470px){
+  .empty-library{padding-top:3.2vh}
+  .empty-frames{width:clamp(146px,16.7vw,325px)}
+  .empty-library h1{font-size:clamp(28px,3vw,60px)}
+  .empty-actions .cta{font-size:1.08rem;min-height:3.28rem}
+}
+@media (max-width:650px) {
+  .empty-actions{flex-direction:column}
+  .empty-actions .cta{width:85%;max-width:18.5rem;min-height:48px;margin:.39rem}
+  .empty-frames{width:clamp(134px,43vw,184px)}
+}
+@media (orientation:portrait){
+  .app .feed.empty-home{padding-top:calc(80px + var(--safe-t));padding-bottom:calc(80px + var(--safe-b))}
+}
+@media (max-height:450px){.empty-frames{width:114px}.empty-library h1{margin:.12em 0 .4em;font-size:25px}}
+@media (max-height:405px) and (orientation:landscape){.empty-actions{flex-direction:row}.empty-actions .cta{width:auto;padding:.58rem .86rem;min-height:40px}}
+[data-theme=light] .app .feed.empty-home{color:var(--text);background:var(--bg)}
+[data-theme=light] .empty-actions .cta.light{color:#fff;background:#111}
+[data-theme=light] .empty-actions .cta.secondary{color:#111;background:#e6e6e6}
+[data-theme=monochrome] .empty-frames{filter:grayscale(1)}
+@media (prefers-reduced-motion:no-preference){
+  body:not([data-low=true]) .empty-library h1,body:not([data-low=true]) .empty-actions{animation:content-in var(--page) var(--travel) backwards}
+  body:not([data-low=true]) .empty-actions{animation-delay:calc(52ms * var(--motion-scale))}
+  body:not([data-low=true]) .frame-wing{animation:fan-out var(--page) var(--return) backwards}
+  .frame-left{--slide:29px}
+  .frame-right{--slide:-29px}
+  body:not([data-low=true]) .frame-front{transform-origin:128px 61px;animation:frame-up var(--enter) var(--return) backwards}
+}
+@keyframes fan-out{from{opacity:0;transform:translateX(var(--slide))}to{opacity:1;transform:none}}
+@keyframes frame-up{from{opacity:0;transform:translateY(6px) scale(.9)}to{opacity:1;transform:none}}
