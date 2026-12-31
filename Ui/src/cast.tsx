@@ -397,7 +397,7 @@ export function CastControls({server,item,fromDetails=false,compactTitle=fromDet
         {!server.code&&<button className="choice" onClick={()=>{if(!server.members)prepareChime();send('serverRenew')}}>Connect another screen</button>}
       </div>
     </>:server.connecting?<><LoadingStatus>Starting Cast…</LoadingStatus><button className="choice" onClick={stop}>Cancel</button></>:item&&
-    (compactTitle&&!item.stream?<div className="title-pop title-cast" data-stage={choosingMode?'mode':'method'}>
+    (compactTitle?<div className="title-pop title-cast" data-stage={choosingMode?'mode':'method'}>
       <div className="title-picture" data-preview={item.audioOnly||choosingMode&&audioCast?'audio':choosingMode?'video':undefined}>
         <Art item={item} kind="hero" eager/>
         {(item.audioOnly||choosingMode&&audioCast)?<span className="cast-art-note"><Icon name="note" size={44}/></span>:
@@ -418,7 +418,7 @@ export function CastControls({server,item,fromDetails=false,compactTitle=fromDet
       {choosingMode?<div className="title-options" role="group" aria-label="Cast mode" data-movie-audio-preview={movieMode?audioCast:undefined}>
         <button ref={primary} type="button" data-primary onFocus={()=>selectAudio(false)} onPointerEnter={()=>selectAudio(false)} onClick={()=>begin(false)}>
           <CastCamera/><span>Video &amp; Audio</span></button>
-        <button type="button" disabled={!canExtract} title={canExtract?'Send just the audio':'Casting only the soundtrack requires Windows'}
+        <button type="button" disabled={!canExtract} title={canExtract?'Send just the audio':item.stream?'Audio-only Cast is unavailable for streams':'Casting only the soundtrack requires Windows'}
           onFocus={()=>selectAudio(true)} onPointerEnter={()=>canExtract&&selectAudio(true)} onClick={()=>begin(true)}>
           <Icon name="note" size={18}/><span>Audio only</span></button>
       </div>:<div className="title-options" role="group" aria-label="Cast method">
@@ -429,6 +429,7 @@ export function CastControls({server,item,fromDetails=false,compactTitle=fromDet
         }}><Icon name="cast" size={18}/><span>Start casting</span></button>
         <MirrorScreen compact/>
       </div>}
+      {party&&!choosingMode&&<button type="button" className="cast-party" onClick={party}><Icon name="network" size={17}/>Watch Party</button>}
     </div>:
     <div className="cast-setup" data-party={party?'true':undefined}>
       <div className="cast-review">

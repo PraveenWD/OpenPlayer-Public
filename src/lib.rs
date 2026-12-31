@@ -231,6 +231,12 @@ fn parse_name(name: &str) -> (String, Option<u32>, Option<u32>) {
             None,
         );
     }
+    // Strip distributor handles before matching episode numbers and quality tags.
+    static CHANNEL: LazyLock<Regex> = LazyLock::new(|| {
+        Regex::new(r"(?i)^\s*[\[(]?@[a-z0-9_]{2,}(?:[ ._-]+studios?\b)?[\]) ._-]+").unwrap()
+    });
+    let stem = CHANNEL.replace(stem, "");
+    let stem = stem.as_ref();
     static RELEASE_YEAR: LazyLock<Regex> = LazyLock::new(|| {
         Regex::new(r"(?ix)^(.+?)[.\s_\[(+-]+((?:19|20)[0-9]{2})[\])]*[.\s_\[(+-]+(?:proper|repack|uncut|extended(?:[. _-]+edition)?|remastered|director['’]?s[. _-]+cut|multi[. _-]?audio|dual[. _-]?audio|amzn|nf|dsnp|web|hd|brrip)(?:[.\s_\[\]()+-]|$)").unwrap()
     });
@@ -507,14 +513,14 @@ impl Catalog {
             tx.pragma_update(None, "user_version", 2)?;
             tx.commit()?;
         }
-        if db.pragma_query_value(None, "user_version", |r| r.get::<_, i64>(0))? < 4 {
+        if db.pragma_query_value(None, "user_version", |r| r.get::<_, i64>(0))? < 5 {
             // A release suffix is a display correction, not a replaced file.
             // Keep explicit title matches when a series key changes as well.
             let tx = db.transaction_with_behavior(rusqlite::TransactionBehavior::Immediate)?;
             tx.execute_batch("DROP TRIGGER IF EXISTS clear_replaced_match")?;
             {
                 let mut read = tx.prepare(
-                    "SELECT id,name,title,episode IS NOT NULL FROM videos WHERE name GLOB '*[0-9][0-9][0-9][0-9]*' OR title LIKE '%hq%'",
+                    "SELECT id,name,title,episode IS NOT NULL FROM videos WHERE name GLOB '*[0-9][0-9][0-9][0-9]*' OR title LIKE '%hq%' OR title LIKE '@%'",
                 )?;
                 let mut rows = read.query([])?;
                 let mut update =
@@ -537,7 +543,7 @@ impl Catalog {
                 }
             }
             tx.execute_batch(title_matches::SCHEMA)?;
-            tx.pragma_update(None, "user_version", 4)?;
+            tx.pragma_update(None, "user_version", 5)?;
             tx.commit()?;
         } else {
             db.execute_batch(title_matches::SCHEMA)?;
@@ -1139,6 +1145,7 @@ mod tests {
 
     #[test]
     fn clean_release_names_without_losing_years_or_episode_numbers() {
+        assert_eq!(parse_name("@MovieBox Studios X2 X Men United 2003 1080p.mkv").0, "X2 X Men United 2003");
         let name = "www.1release.ceo_-_Haiku_2026_Tamil_TRUE_WEB-DL_-_1080p_-_AVC_-_DD5.1_-_640Kbps__AAC_-_2.7GB_-_ESub";
         for file in [name.to_owned(), format!("{name}.mkv")] {
             assert_eq!(parse_name(&file), ("Haiku 2026".into(), None, None));

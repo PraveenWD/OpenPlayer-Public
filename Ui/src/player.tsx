@@ -881,7 +881,7 @@ export function Player({item,initialMenu}:{item:Video;initialMenu?:'Cast'|'Watch
     return <PanelView key={name} title={name} close={close} focusOnOpen={name==='Playback info'&&infoKeyboard.current}>
       {name==='Brightness boost'&&advanced&&(status.lightAvailable===false?<p>Original picture · Brightness is unavailable on this output.</p>:
         <Brightness level={light} update={pictureLight}/>)}
-      {name==='Cast'&&server&&<CastControls server={server} item={item} close={close}
+      {name==='Cast'&&server&&<CastControls server={server} item={item} close={close} compactTitle movieDetails
         onRequest={()=>{openingShare.current='Cast'}} closeAfterStop={()=>dismissPanel(true)}
         party={canHostStream?()=>open('Watch Party'):undefined}/>}
       {name==='Shared files'&&streaming&&status.mediaId!=null&&<SharedFiles current={status.mediaId} close={close}/>}

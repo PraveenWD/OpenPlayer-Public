@@ -646,3 +646,25 @@
     margin-top:1.4vh
   }
 }
+
+.player .cast-controls .title-cast{display:grid;gap:clamp(5px,1vh,10px);grid-template-columns:minmax(0,1fr)}
+.player .cast-controls .title-cast .title-picture{height:clamp(62px,20vh,190px);border-radius:15px}
+.player .cast-controls .movie-cast-meta strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(17px,2.1vw,25px);line-height:1.2}
+.player .cast-controls .movie-cast-meta>div{display:flex;align-items:center;justify-content:space-between}
+.player .cast-controls .movie-cast-meta small{color:#ddd;font-variant-numeric:tabular-nums}
+.player .cast-controls .title-options{display:flex;gap:8px}
+.player .cast-controls .title-options>button,.player .cast-controls .cast-party{min-height:42px;justify-content:center;gap:6px;font-size:clamp(12px,1.15vw,16px);border-radius:16px}
+.player .cast-controls .cast-party{background:#222;color:white}
+.player .cast-controls .title-options button[data-primary]{background:white;color:black}
+.player .cast-controls .title-options button:disabled{opacity:.45}
+@media(max-height:500px){
+ .player .cast-controls .title-cast .title-picture{height:17vh}
+ .player .cast-controls .title-options>button,.player .cast-controls .cast-party{min-height:34px;padding:4px}
+}
+@media (orientation:landscape) and (max-height:560px){
+ .player .cast-controls .title-cast{grid-template-columns:32% minmax(0,1fr);align-items:center;gap:4px 9px}
+ .player .cast-controls .title-cast .title-picture{height:clamp(40px,13vh,70px)}
+ .player .cast-controls .title-cast .title-options,.player .cast-controls .cast-party{grid-column:1/-1;margin:0}
+ .player .cast-controls .title-cast .movie-cast-meta{min-width:0;margin:0}
+ .player .cast-controls .title-cast .title-options>button,.player .cast-controls .title-cast .cast-party{min-height:32px;padding:3px}
+}

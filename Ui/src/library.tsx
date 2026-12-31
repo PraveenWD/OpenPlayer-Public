@@ -467,7 +467,7 @@ function RecommendedEpisodes({groups,open,titleOnly=false}:{groups:ReturnType<ty
 }
 
 function TitleFooter({groups,open,automatic,item,data,expanded,setExpanded}:{
-  expanded:boolean;setExpanded:(next:boolean)=>void
+  expanded:boolean;setExpanded:(next:(old:boolean)=>boolean)=>void
   groups:ReturnType<typeof otherTitles>;open:CardProps['open'];automatic:boolean;item:Video;data:Details|null
 }){
   const content=useRef<HTMLDivElement>(null)
@@ -492,8 +492,7 @@ function TitleFooter({groups,open,automatic,item,data,expanded,setExpanded}:{
         const viewport=sheet.getBoundingClientRect().bottom
         top=sheet.scrollTop+Math.max(0,bottom-viewport+8)
       }
-      if(animate&&'scrollBehavior' in document.documentElement.style)sheet.scrollTo({top,behavior:'smooth'})
-      else sheet.scrollTop=top
+      sheet.scrollTop=top
     }
     if(animate&&panel.animate){
       switching.current=panel.animate([{opacity:0,transform:'translateY(7px)'},{opacity:1,transform:'none'}],
@@ -515,7 +514,7 @@ function TitleFooter({groups,open,automatic,item,data,expanded,setExpanded}:{
     // Commit the click immediately. A cancelled exit animation must never eat input.
     switching.current?.cancel()
     entering.current=true
-    setExpanded(!show)
+    setExpanded(old=>!old)
   }
   return <div className={'recommend-switch'+(show?' showing-picks':'')}>
     <button className="recommend-toggle" aria-expanded={show} aria-controls="title-panel" onClick={toggle}>
@@ -524,7 +523,7 @@ function TitleFooter({groups,open,automatic,item,data,expanded,setExpanded}:{
     <div ref={content} id="title-panel">
       {show?<section className="title-extra" aria-label="Recommend">
         <h2>Recommend</h2>
-        <RecommendedEpisodes groups={groups} open={open} titleOnly={item.episode==null&&!item.audioOnly&&!item.stream}/>
+        <RecommendedEpisodes groups={groups} open={open} titleOnly/>
       </section>:credits}
     </div>
   </div>

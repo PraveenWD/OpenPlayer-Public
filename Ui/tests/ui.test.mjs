@@ -4633,9 +4633,10 @@ test('Playback popups follow their buttons, including the small Windows window',
       if(name==='Cast'){
         await shot(page,'popup-cast-'+w,460)
         await checkOneView(popup,'Cast '+w)
+        await popup.getByRole('button',{name:'Start casting'}).click()
         const listen=popup.getByRole('button',{name:'Audio only'})
         assert.equal(await listen.isEnabled(),!tv&&!phone)
-        if(await listen.isEnabled())await listen.click()
+        if(await listen.isEnabled())await listen.hover()
         const controls=await popup.evaluate(el=>{
           const box=el.querySelector('.panel-content').getBoundingClientRect()
           return Array.from(el.querySelectorAll('.panel-content button')).every(b=>
@@ -4703,10 +4704,10 @@ test('Playing streams offer paired Cast and a synced group without forwarding a 
     await checkOverlaySize(player.getByRole('dialog',{name:'Cast'}),'Stream Cast')
     await shot(page,'stream-cast-'+width,450)
     await checkOneView(player.getByRole('dialog'),'Stream Cast '+width)
-    const layout=await page.locator('.cast-setup').evaluate(root=>{
+    const layout=await page.locator('.cast-controls .title-cast').evaluate(root=>{
       const rect=b=>b.getBoundingClientRect()
       const column=rect(root.closest('.panel-content'))
-      const options=Array.from(root.querySelectorAll('.cast-ways button'))
+      const options=Array.from(root.querySelectorAll('.title-options button'))
       return {
         visible:Array.from(root.querySelectorAll('button')).every(b=>
           rect(b).top>=column.top-1&&rect(b).bottom<=column.bottom+1&&
@@ -4717,13 +4718,16 @@ test('Playing streams offer paired Cast and a synced group without forwarding a 
       }
     })
     assert.deepEqual(layout,{visible:true,consistent:true},'Cast controls at '+width)
+    await button('Start casting').click()
     assert.equal(await button('Audio only').isDisabled(),true)
     assert.deepEqual(await sent(page,'serverCast'),[])
     await page.keyboard.press('Escape')
     await player.locator('[aria-label="Cast"]').click()
     await button('Start casting').click()
+    await button('Video & Audio').click()
     assert.deepEqual((await sent(page,'serverCast')).at(-1),{action:'serverCast',id:1})
-    await page.locator('.cast-controls [aria-label="Watch Party"]').click()
+    await button('Back to cast methods').click()
+    await page.locator('.cast-controls .cast-party').click()
     assert.equal(await button('Host this stream').isDisabled(),true)
     await button('Group chat').click()
     await checkOverlaySize(player.getByRole('dialog'),'Stream party')
@@ -4755,6 +4759,7 @@ test('Cast respects mute and reduced motion, and ignores ordinary Local Share an
     const btn=name=>page.getByRole('button',{name,exact:true})
     await btn('Cast').click()
     await btn('Start casting').click()
+    await btn('Video & Audio').click()
     const media={id:1,title:'The Rain',bytes:21400,...(mode==='local'?{}:{castAt:0})}
     await patch(page,{server:mode==='cancelled'?{role:'off',message:'Cancelled'}:{role:'host',room:'D01A7C',castSourceId:1,items:[media],members:1}})
     await page.waitForTimeout(200)
@@ -4772,6 +4777,7 @@ test('Cast publishes the current local ID and leaves pause-on-success to the nat
     await btn('Cast').click()
     assert.equal((await sent(page,'serverCast')).length,0)
     await btn('Start casting').click()
+    await btn('Video & Audio').click()
     assert.deepEqual(await sent(page,'serverCast'),[{action:'serverCast',id:1}])
     await patch(page,{server:{role:'off',connecting:true}})
     const server={role:'host',room:'D01A7C',castSourceId:1,code:'12345678',members:0,
@@ -8474,7 +8480,7 @@ test('Closing pending Player Cast or Watch Party cancels only that request',asyn
     }
     const start=async()=>{
       const old=(await sent(page,sendName)).length
-      if(cast)await control('Start casting').click()
+      if(cast){await control('Start casting').click();await control('Video & Audio').click()}
       else{
         await control('Watch only').click()
         await control('Host this stream').click()
